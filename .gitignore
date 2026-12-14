@@ -44,3 +44,8 @@ __pycache__/
 !deploy/engine/cc-music-latina/*.mp3
 !web/pro/v06/tests/stream_prueba.mp3
 !web/pro/v06/tests/onda_mitad.wav
+
+# Piloto producido por Audit Sound Music Studio: es un entregable del catálogo,
+# no audio de pruebas. Las reglas *.wav / *.mp3 de arriba lo excluirían.
+!catalogo/canciones/**/*.wav
+!catalogo/canciones/**/*.mp3

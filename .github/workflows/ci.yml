@@ -7,7 +7,7 @@ name: CI
 
 on:
   push:
-    branches: [ main, "claude/**" ]
+    branches: [ main, "claude/**", "feature/**" ]
   pull_request:
     branches: [ main ]
 
@@ -112,6 +112,63 @@ jobs:
         run: node deploy/pro/stream_url_test.mjs
       - name: Prueba del Generador de sets por IA (intérprete + orden, Fase 3C)
         run: node web/pro/setai_test.mjs
+
+  karaoke:
+    name: Karaoke Engine (unidad + Chromium real)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Analizadores de letra (LRC, WebVTT, JSON y conversion entre ellos)
+        run: node karaoke/tests/lyrics_test.mjs
+      - name: Precision de la sincronizacion (frase, palabra y barrido por caracter)
+        run: node karaoke/tests/sync_test.mjs
+      - name: Contrato de datos y barrera de derechos (el motor rechaza lo no autorizado)
+        run: node karaoke/tests/catalog_test.mjs
+      - name: Transporte (reproducir, saltar de frase, repetir, lista, velocidad, transposicion)
+        run: node karaoke/tests/player_test.mjs
+      - name: Instalar Playwright y Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Reproductor de referencia en Chromium real (sincronia, barrido, movil, sin errores JS)
+        run: node karaoke/tests/karaoke_e2e.mjs
+      - name: Componente <audit-karaoke> integrado en una pagina ajena (Shadow DOM, eventos, API)
+        run: node karaoke/tests/componente_e2e.mjs
+
+  studio:
+    name: Music Studio (sintesis, mezcla y produccion del piloto)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencias del estudio
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy
+          sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y ffmpeg
+      - name: Pruebas del estudio (DSP vectorizado contra la referencia recursiva, instrumentos, partitura)
+        run: python3 studio/tests/studio_test.py
+      - name: Verificar el piloto publicado en el catalogo (audio, letra y acordes)
+        run: python3 studio/verificar.py catalogo/canciones/ya-viene-el-ninito ya-viene-el-ninito
+      - name: El piloto se reproduce byte a byte desde la partitura (produccion determinista)
+        run: |
+          # Si esto falla, el audio publicado ya no corresponde a la partitura
+          # que esta en el repositorio: hay que volver a producirlo.
+          python3 studio/scores/ya_viene_el_ninito.py > "$RUNNER_TEMP/partitura.json"
+          cmp "$RUNNER_TEMP/partitura.json" studio/scores/ya_viene_el_ninito.json
+          # render.py nombra los archivos como el directorio de salida.
+          python3 studio/synth/render.py "$RUNNER_TEMP/partitura.json" \
+                  -o "$RUNNER_TEMP/ya-viene-el-ninito" --silencioso > /dev/null
+          for ext in wav lrc letras.json acordes.json; do
+            cmp "$RUNNER_TEMP/ya-viene-el-ninito/ya-viene-el-ninito.$ext" \
+                "catalogo/canciones/ya-viene-el-ninito/ya-viene-el-ninito.$ext"
+          done
+          echo "OK: el maestro publicado coincide byte a byte con el que produce la partitura."
 
   video:
     name: Consola v0.6 en Chromium real (video y sesión AUDIT-IA)

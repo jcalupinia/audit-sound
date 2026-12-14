@@ -1,0 +1,5881 @@
+{
+ "titulo": "Ya viene el Niñito (ambientación Audit Sound)",
+ "tempoBpm": 114.0,
+ "compas": [
+  6,
+  8
+ ],
+ "tonalidad": "Re mayor",
+ "colaSegundos": 3.0,
+ "letras": [
+  "Ya viene el Niñito",
+  "jugando entre flores",
+  "y los pajarillos",
+  "le cantan amores",
+  "Duerme, Niño lindo",
+  "que la noche es clara",
+  "y en Loja los campos",
+  "te cantan el alba",
+  "Pastores y reyes",
+  "le traen sus amores",
+  "Duerme, Niño lindo",
+  "que la noche es clara",
+  "y en Loja los campos",
+  "te cantan el alba"
+ ],
+ "secciones": [
+  {
+   "nombre": "intro",
+   "inicio": 0.0,
+   "fin": 6.0
+  },
+  {
+   "nombre": "estrofa-1",
+   "inicio": 6.0,
+   "fin": 30.0
+  },
+  {
+   "nombre": "estribillo",
+   "inicio": 30.0,
+   "fin": 54.0
+  },
+  {
+   "nombre": "estrofa-2",
+   "inicio": 54.0,
+   "fin": 66.0
+  },
+  {
+   "nombre": "estribillo-final",
+   "inicio": 66.0,
+   "fin": 90.0
+  },
+  {
+   "nombre": "coda",
+   "inicio": 90.0,
+   "fin": 96.0
+  }
+ ],
+ "meta": {
+  "compositor": "Audit Sound Music Studio (música original)",
+  "interprete": "Audit Sound Music Studio (síntesis)",
+  "arreglista": "Audit Sound Music Studio",
+  "procedencia": {
+   "letra": {
+    "estado": "dominio-publico",
+    "atribuida_a": [
+     "Fray Fernando de Jesús Larrea, OFM (Quito 1700 - Cali 1773)",
+     "Salvador Bustamante Celi (Loja 1876 - 1935)"
+    ],
+    "frases": [
+     {
+      "texto": "Ya viene el Niñito",
+      "origen": "tradicional-confirmada"
+     },
+     {
+      "texto": "jugando entre flores",
+      "origen": "tradicional-confirmada"
+     },
+     {
+      "texto": "y los pajarillos",
+      "origen": "tradicional-sin-cotejar"
+     },
+     {
+      "texto": "le cantan amores",
+      "origen": "tradicional-sin-cotejar"
+     },
+     {
+      "texto": "Duerme, Niño lindo",
+      "origen": "propia"
+     },
+     {
+      "texto": "que la noche es clara",
+      "origen": "propia"
+     },
+     {
+      "texto": "y en Loja los campos",
+      "origen": "propia"
+     },
+     {
+      "texto": "te cantan el alba",
+      "origen": "propia"
+     },
+     {
+      "texto": "Pastores y reyes",
+      "origen": "propia"
+     },
+     {
+      "texto": "le traen sus amores",
+      "origen": "propia"
+     },
+     {
+      "texto": "Duerme, Niño lindo",
+      "origen": "propia"
+     },
+     {
+      "texto": "que la noche es clara",
+      "origen": "propia"
+     },
+     {
+      "texto": "y en Loja los campos",
+      "origen": "propia"
+     },
+     {
+      "texto": "te cantan el alba",
+      "origen": "propia"
+     }
+    ]
+   },
+   "musica": {
+    "estado": "original-propio",
+    "nota": "Melodía y arreglo originales. NO es transcripción de la melodía de Bustamante Celi."
+   },
+   "referencia_de_estilo_no_copiada": "Jorge Luis del Hierro / Mariela Condo, «El pesebre de mi tierra»"
+  },
+  "letras": {
+   "artist": "Audit Sound Music Studio"
+  }
+ },
+ "pistas": [
+  {
+   "nombre": "melodia-guia",
+   "instrumento": "piano",
+   "rol": "melodia",
+   "gainDb": -6.5,
+   "pan": 0.0,
+   "reverb": 0.18,
+   "seed": 101,
+   "notas": [
+    {
+     "t": 5.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "Ya",
+     "linea": 0,
+     "corte": true
+    },
+    {
+     "t": 6.0,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "vie",
+     "linea": 0,
+     "corte": false
+    },
+    {
+     "t": 6.5,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "ne",
+     "linea": 0,
+     "corte": false
+    },
+    {
+     "t": 7.0,
+     "dur": 0.5,
+     "nota": "E5",
+     "vel": 0.82,
+     "silaba": "el",
+     "linea": 0,
+     "corte": true
+    },
+    {
+     "t": 7.5,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "Ni",
+     "linea": 0,
+     "corte": false
+    },
+    {
+     "t": 8.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "ñi",
+     "linea": 0,
+     "corte": false
+    },
+    {
+     "t": 8.5,
+     "dur": 1.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "to",
+     "linea": 0,
+     "corte": true
+    },
+    {
+     "t": 11.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "ju",
+     "linea": 1,
+     "corte": false
+    },
+    {
+     "t": 12.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "gan",
+     "linea": 1,
+     "corte": false
+    },
+    {
+     "t": 12.5,
+     "dur": 0.5,
+     "nota": "C#5",
+     "vel": 0.82,
+     "silaba": "do",
+     "linea": 1,
+     "corte": true
+    },
+    {
+     "t": 13.0,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "en",
+     "linea": 1,
+     "corte": true
+    },
+    {
+     "t": 13.5,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "tre",
+     "linea": 1,
+     "corte": true
+    },
+    {
+     "t": 14.0,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "flo",
+     "linea": 1,
+     "corte": false
+    },
+    {
+     "t": 14.5,
+     "dur": 1.5,
+     "nota": "F#4",
+     "vel": 0.82,
+     "silaba": "res",
+     "linea": 1,
+     "corte": true
+    },
+    {
+     "t": 17.5,
+     "dur": 0.5,
+     "nota": "F#4",
+     "vel": 0.82,
+     "silaba": "y",
+     "linea": 2,
+     "corte": true
+    },
+    {
+     "t": 18.0,
+     "dur": 0.5,
+     "nota": "G4",
+     "vel": 0.82,
+     "silaba": "los",
+     "linea": 2,
+     "corte": true
+    },
+    {
+     "t": 18.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "pa",
+     "linea": 2,
+     "corte": false
+    },
+    {
+     "t": 19.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "ja",
+     "linea": 2,
+     "corte": false
+    },
+    {
+     "t": 19.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "ri",
+     "linea": 2,
+     "corte": false
+    },
+    {
+     "t": 20.0,
+     "dur": 0.5,
+     "nota": "G4",
+     "vel": 0.82,
+     "silaba": "llos",
+     "linea": 2,
+     "corte": false
+    },
+    {
+     "t": 23.5,
+     "dur": 0.5,
+     "nota": "G4",
+     "vel": 0.82,
+     "silaba": "le",
+     "linea": 3,
+     "corte": true
+    },
+    {
+     "t": 24.0,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "can",
+     "linea": 3,
+     "corte": false
+    },
+    {
+     "t": 24.5,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "tan",
+     "linea": 3,
+     "corte": false
+    },
+    {
+     "t": 25.0,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "a",
+     "linea": 3,
+     "corte": false
+    },
+    {
+     "t": 25.5,
+     "dur": 0.5,
+     "nota": "F#4",
+     "vel": 0.82,
+     "silaba": "mo",
+     "linea": 3,
+     "corte": false
+    },
+    {
+     "t": 26.0,
+     "dur": 0.5,
+     "nota": "E4",
+     "vel": 0.82,
+     "silaba": "res",
+     "linea": 3,
+     "corte": false
+    },
+    {
+     "t": 29.5,
+     "dur": 1.0,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "Duer",
+     "linea": 4,
+     "corte": false
+    },
+    {
+     "t": 30.5,
+     "dur": 0.5,
+     "nota": "C#5",
+     "vel": 0.82,
+     "silaba": "me",
+     "linea": 4,
+     "corte": false
+    },
+    {
+     "t": 31.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "Ni",
+     "linea": 4,
+     "corte": false
+    },
+    {
+     "t": 31.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "ño",
+     "linea": 4,
+     "corte": false
+    },
+    {
+     "t": 32.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "lin",
+     "linea": 4,
+     "corte": false
+    },
+    {
+     "t": 32.5,
+     "dur": 1.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "do",
+     "linea": 4,
+     "corte": true
+    },
+    {
+     "t": 35.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "que",
+     "linea": 5,
+     "corte": true
+    },
+    {
+     "t": 36.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "la",
+     "linea": 5,
+     "corte": true
+    },
+    {
+     "t": 36.5,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "no",
+     "linea": 5,
+     "corte": false
+    },
+    {
+     "t": 37.0,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "che",
+     "linea": 5,
+     "corte": false
+    },
+    {
+     "t": 37.5,
+     "dur": 0.5,
+     "nota": "C#5",
+     "vel": 0.82,
+     "silaba": "es",
+     "linea": 5,
+     "corte": false
+    },
+    {
+     "t": 38.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "cla",
+     "linea": 5,
+     "corte": false
+    },
+    {
+     "t": 38.5,
+     "dur": 1.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "ra",
+     "linea": 5,
+     "corte": true
+    },
+    {
+     "t": 41.5,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "y en",
+     "linea": 6,
+     "corte": true
+    },
+    {
+     "t": 42.0,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "Lo",
+     "linea": 6,
+     "corte": false
+    },
+    {
+     "t": 42.5,
+     "dur": 0.5,
+     "nota": "E5",
+     "vel": 0.82,
+     "silaba": "ja",
+     "linea": 6,
+     "corte": false
+    },
+    {
+     "t": 43.0,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "los",
+     "linea": 6,
+     "corte": true
+    },
+    {
+     "t": 43.5,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "cam",
+     "linea": 6,
+     "corte": false
+    },
+    {
+     "t": 44.0,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "pos",
+     "linea": 6,
+     "corte": false
+    },
+    {
+     "t": 47.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "te",
+     "linea": 7,
+     "corte": true
+    },
+    {
+     "t": 48.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "can",
+     "linea": 7,
+     "corte": false
+    },
+    {
+     "t": 48.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "tan",
+     "linea": 7,
+     "corte": false
+    },
+    {
+     "t": 49.0,
+     "dur": 0.5,
+     "nota": "F#4",
+     "vel": 0.82,
+     "silaba": "el",
+     "linea": 7,
+     "corte": true
+    },
+    {
+     "t": 49.5,
+     "dur": 0.5,
+     "nota": "E4",
+     "vel": 0.82,
+     "silaba": "al",
+     "linea": 7,
+     "corte": false
+    },
+    {
+     "t": 50.0,
+     "dur": 1.0,
+     "nota": "D4",
+     "vel": 0.82,
+     "silaba": "ba",
+     "linea": 7,
+     "corte": false
+    },
+    {
+     "t": 53.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "Pas",
+     "linea": 8,
+     "corte": false
+    },
+    {
+     "t": 54.0,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "to",
+     "linea": 8,
+     "corte": false
+    },
+    {
+     "t": 54.5,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "res",
+     "linea": 8,
+     "corte": false
+    },
+    {
+     "t": 55.0,
+     "dur": 0.5,
+     "nota": "E5",
+     "vel": 0.82,
+     "silaba": "y",
+     "linea": 8,
+     "corte": true
+    },
+    {
+     "t": 55.5,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "re",
+     "linea": 8,
+     "corte": false
+    },
+    {
+     "t": 56.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "yes",
+     "linea": 8,
+     "corte": false
+    },
+    {
+     "t": 59.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "le",
+     "linea": 9,
+     "corte": true
+    },
+    {
+     "t": 60.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "tra",
+     "linea": 9,
+     "corte": false
+    },
+    {
+     "t": 60.5,
+     "dur": 0.5,
+     "nota": "C#5",
+     "vel": 0.82,
+     "silaba": "en",
+     "linea": 9,
+     "corte": true
+    },
+    {
+     "t": 61.0,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "sus",
+     "linea": 9,
+     "corte": true
+    },
+    {
+     "t": 61.5,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "a",
+     "linea": 9,
+     "corte": false
+    },
+    {
+     "t": 62.0,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "mo",
+     "linea": 9,
+     "corte": false
+    },
+    {
+     "t": 62.5,
+     "dur": 1.5,
+     "nota": "F#4",
+     "vel": 0.82,
+     "silaba": "res",
+     "linea": 9,
+     "corte": true
+    },
+    {
+     "t": 65.5,
+     "dur": 1.0,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "Duer",
+     "linea": 10,
+     "corte": false
+    },
+    {
+     "t": 66.5,
+     "dur": 0.5,
+     "nota": "C#5",
+     "vel": 0.82,
+     "silaba": "me",
+     "linea": 10,
+     "corte": false
+    },
+    {
+     "t": 67.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "Ni",
+     "linea": 10,
+     "corte": false
+    },
+    {
+     "t": 67.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "ño",
+     "linea": 10,
+     "corte": false
+    },
+    {
+     "t": 68.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "lin",
+     "linea": 10,
+     "corte": false
+    },
+    {
+     "t": 68.5,
+     "dur": 1.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "do",
+     "linea": 10,
+     "corte": true
+    },
+    {
+     "t": 71.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "que",
+     "linea": 11,
+     "corte": true
+    },
+    {
+     "t": 72.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "la",
+     "linea": 11,
+     "corte": true
+    },
+    {
+     "t": 72.5,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "no",
+     "linea": 11,
+     "corte": false
+    },
+    {
+     "t": 73.0,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "che",
+     "linea": 11,
+     "corte": false
+    },
+    {
+     "t": 73.5,
+     "dur": 0.5,
+     "nota": "C#5",
+     "vel": 0.82,
+     "silaba": "es",
+     "linea": 11,
+     "corte": false
+    },
+    {
+     "t": 74.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "cla",
+     "linea": 11,
+     "corte": false
+    },
+    {
+     "t": 74.5,
+     "dur": 1.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "ra",
+     "linea": 11,
+     "corte": true
+    },
+    {
+     "t": 77.5,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "y en",
+     "linea": 12,
+     "corte": true
+    },
+    {
+     "t": 78.0,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "Lo",
+     "linea": 12,
+     "corte": false
+    },
+    {
+     "t": 78.5,
+     "dur": 0.5,
+     "nota": "E5",
+     "vel": 0.82,
+     "silaba": "ja",
+     "linea": 12,
+     "corte": false
+    },
+    {
+     "t": 79.0,
+     "dur": 0.5,
+     "nota": "D5",
+     "vel": 0.82,
+     "silaba": "los",
+     "linea": 12,
+     "corte": true
+    },
+    {
+     "t": 79.5,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "cam",
+     "linea": 12,
+     "corte": false
+    },
+    {
+     "t": 80.0,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "pos",
+     "linea": 12,
+     "corte": false
+    },
+    {
+     "t": 83.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "te",
+     "linea": 13,
+     "corte": true
+    },
+    {
+     "t": 84.0,
+     "dur": 0.5,
+     "nota": "B4",
+     "vel": 0.82,
+     "silaba": "can",
+     "linea": 13,
+     "corte": false
+    },
+    {
+     "t": 84.5,
+     "dur": 0.5,
+     "nota": "A4",
+     "vel": 0.82,
+     "silaba": "tan",
+     "linea": 13,
+     "corte": false
+    },
+    {
+     "t": 85.0,
+     "dur": 0.5,
+     "nota": "F#4",
+     "vel": 0.82,
+     "silaba": "el",
+     "linea": 13,
+     "corte": true
+    },
+    {
+     "t": 85.5,
+     "dur": 0.5,
+     "nota": "E4",
+     "vel": 0.82,
+     "silaba": "al",
+     "linea": 13,
+     "corte": false
+    },
+    {
+     "t": 86.0,
+     "dur": 1.0,
+     "nota": "D4",
+     "vel": 0.82,
+     "silaba": "ba",
+     "linea": 13,
+     "corte": false
+    }
+   ]
+  },
+  {
+   "nombre": "guitarra-1",
+   "instrumento": "guitarra",
+   "rol": "acompanamiento",
+   "gainDb": -7.5,
+   "pan": -0.52,
+   "reverb": 0.22,
+   "seed": 202,
+   "notas": [
+    {
+     "t": 0.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Re"
+    },
+    {
+     "t": 1.0,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 1.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 2.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 3.0,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "La7"
+    },
+    {
+     "t": 4.0,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 4.5,
+     "dur": 1.4,
+     "acorde": [
+      "G2",
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.48,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 5.5,
+     "dur": 0.55,
+     "acorde": [
+      "B3",
+      "G3",
+      "D3",
+      "G2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 6.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Re"
+    },
+    {
+     "t": 7.0,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 7.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 8.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 9.0,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "La7"
+    },
+    {
+     "t": 10.0,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 10.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 11.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 12.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Re"
+    },
+    {
+     "t": 13.0,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 13.5,
+     "dur": 1.4,
+     "acorde": [
+      "B2",
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 14.5,
+     "dur": 0.55,
+     "acorde": [
+      "D4",
+      "B3",
+      "F#3",
+      "B2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 15.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "B3",
+      "E4",
+      "G4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Mim"
+    },
+    {
+     "t": 16.0,
+     "dur": 0.55,
+     "acorde": [
+      "G4",
+      "E4",
+      "B3",
+      "E3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 16.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 17.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 18.0,
+     "dur": 1.4,
+     "acorde": [
+      "G2",
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 19.0,
+     "dur": 0.55,
+     "acorde": [
+      "B3",
+      "G3",
+      "D3",
+      "G2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 19.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 20.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 21.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "B3",
+      "E4",
+      "G4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Mim"
+    },
+    {
+     "t": 22.0,
+     "dur": 0.55,
+     "acorde": [
+      "G4",
+      "E4",
+      "B3",
+      "E3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 22.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 23.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 24.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Re"
+    },
+    {
+     "t": 25.0,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 25.5,
+     "dur": 1.4,
+     "acorde": [
+      "B2",
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 26.5,
+     "dur": 0.55,
+     "acorde": [
+      "D4",
+      "B3",
+      "F#3",
+      "B2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 27.0,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "La7"
+    },
+    {
+     "t": 28.0,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 28.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 29.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 30.0,
+     "dur": 1.4,
+     "acorde": [
+      "G2",
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 31.0,
+     "dur": 0.55,
+     "acorde": [
+      "B3",
+      "G3",
+      "D3",
+      "G2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 31.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 32.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 33.0,
+     "dur": 1.4,
+     "acorde": [
+      "B2",
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 34.0,
+     "dur": 0.55,
+     "acorde": [
+      "D4",
+      "B3",
+      "F#3",
+      "B2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 34.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 35.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 36.0,
+     "dur": 1.4,
+     "acorde": [
+      "G2",
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 37.0,
+     "dur": 0.55,
+     "acorde": [
+      "B3",
+      "G3",
+      "D3",
+      "G2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 37.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 38.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 39.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Re"
+    },
+    {
+     "t": 40.0,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 40.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 41.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 42.0,
+     "dur": 1.4,
+     "acorde": [
+      "B2",
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 43.0,
+     "dur": 0.55,
+     "acorde": [
+      "D4",
+      "B3",
+      "F#3",
+      "B2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 43.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "B3",
+      "E4",
+      "G4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Mim"
+    },
+    {
+     "t": 44.5,
+     "dur": 0.55,
+     "acorde": [
+      "G4",
+      "E4",
+      "B3",
+      "E3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 45.0,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "La7"
+    },
+    {
+     "t": 46.0,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 46.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 47.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 48.0,
+     "dur": 1.4,
+     "acorde": [
+      "G2",
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 49.0,
+     "dur": 0.55,
+     "acorde": [
+      "B3",
+      "G3",
+      "D3",
+      "G2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 49.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 50.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 51.0,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "La7"
+    },
+    {
+     "t": 52.0,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 52.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 53.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 54.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Re"
+    },
+    {
+     "t": 55.0,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 55.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 56.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 57.0,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "La7"
+    },
+    {
+     "t": 58.0,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 58.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 59.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 60.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Re"
+    },
+    {
+     "t": 61.0,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 61.5,
+     "dur": 1.4,
+     "acorde": [
+      "B2",
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 62.5,
+     "dur": 0.55,
+     "acorde": [
+      "D4",
+      "B3",
+      "F#3",
+      "B2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 63.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "B3",
+      "E4",
+      "G4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Mim"
+    },
+    {
+     "t": 64.0,
+     "dur": 0.55,
+     "acorde": [
+      "G4",
+      "E4",
+      "B3",
+      "E3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 64.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 65.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 66.0,
+     "dur": 1.4,
+     "acorde": [
+      "G2",
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 67.0,
+     "dur": 0.55,
+     "acorde": [
+      "B3",
+      "G3",
+      "D3",
+      "G2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 67.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 68.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 69.0,
+     "dur": 1.4,
+     "acorde": [
+      "B2",
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 70.0,
+     "dur": 0.55,
+     "acorde": [
+      "D4",
+      "B3",
+      "F#3",
+      "B2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 70.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 71.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 72.0,
+     "dur": 1.4,
+     "acorde": [
+      "G2",
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 73.0,
+     "dur": 0.55,
+     "acorde": [
+      "B3",
+      "G3",
+      "D3",
+      "G2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 73.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 74.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 75.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Re"
+    },
+    {
+     "t": 76.0,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 76.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 77.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 78.0,
+     "dur": 1.4,
+     "acorde": [
+      "B2",
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 79.0,
+     "dur": 0.55,
+     "acorde": [
+      "D4",
+      "B3",
+      "F#3",
+      "B2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 79.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "B3",
+      "E4",
+      "G4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Mim"
+    },
+    {
+     "t": 80.5,
+     "dur": 0.55,
+     "acorde": [
+      "G4",
+      "E4",
+      "B3",
+      "E3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 81.0,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "La7"
+    },
+    {
+     "t": 82.0,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 82.5,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "La7"
+    },
+    {
+     "t": 83.5,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 84.0,
+     "dur": 1.4,
+     "acorde": [
+      "G2",
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 85.0,
+     "dur": 0.55,
+     "acorde": [
+      "B3",
+      "G3",
+      "D3",
+      "G2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 85.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 86.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 87.0,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "La7"
+    },
+    {
+     "t": 88.0,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 88.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 89.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 90.0,
+     "dur": 1.4,
+     "acorde": [
+      "G2",
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.6,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 91.0,
+     "dur": 0.55,
+     "acorde": [
+      "B3",
+      "G3",
+      "D3",
+      "G2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 91.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 92.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 93.0,
+     "dur": 1.4,
+     "acorde": [
+      "A2",
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.6,
+     "cifrado": "La7"
+    },
+    {
+     "t": 94.0,
+     "dur": 0.55,
+     "acorde": [
+      "C#4",
+      "G3",
+      "E3",
+      "A2"
+     ],
+     "vel": 0.3
+    },
+    {
+     "t": 94.5,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.48,
+     "cifrado": "Re"
+    },
+    {
+     "t": 95.5,
+     "dur": 0.55,
+     "acorde": [
+      "F#4",
+      "D4",
+      "A3",
+      "D3"
+     ],
+     "vel": 0.3
+    }
+   ]
+  },
+  {
+   "nombre": "piano-acordes",
+   "instrumento": "piano",
+   "rol": "acompanamiento",
+   "gainDb": -13.0,
+   "pan": 0.4,
+   "reverb": 0.24,
+   "seed": 303,
+   "notas": [
+    {
+     "t": 6.0,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 7.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 9.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 10.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 12.0,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 13.5,
+     "dur": 1.4,
+     "acorde": [
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 15.0,
+     "dur": 1.4,
+     "acorde": [
+      "B3",
+      "E4",
+      "G4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Mim"
+    },
+    {
+     "t": 16.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 18.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 19.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 21.0,
+     "dur": 1.4,
+     "acorde": [
+      "B3",
+      "E4",
+      "G4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Mim"
+    },
+    {
+     "t": 22.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 24.0,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 25.5,
+     "dur": 1.4,
+     "acorde": [
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 27.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 28.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 30.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 31.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 33.0,
+     "dur": 1.4,
+     "acorde": [
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 34.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 36.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 37.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 39.0,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 40.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 42.0,
+     "dur": 1.4,
+     "acorde": [
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 43.5,
+     "dur": 1.4,
+     "acorde": [
+      "B3",
+      "E4",
+      "G4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Mim"
+    },
+    {
+     "t": 45.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 46.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 48.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 49.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 51.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 52.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 54.0,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 55.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 57.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 58.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 60.0,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 61.5,
+     "dur": 1.4,
+     "acorde": [
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 63.0,
+     "dur": 1.4,
+     "acorde": [
+      "B3",
+      "E4",
+      "G4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Mim"
+    },
+    {
+     "t": 64.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 66.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 67.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 69.0,
+     "dur": 1.4,
+     "acorde": [
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 70.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 72.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 73.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 75.0,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 76.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 78.0,
+     "dur": 1.4,
+     "acorde": [
+      "F#3",
+      "B3",
+      "D4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sim"
+    },
+    {
+     "t": 79.5,
+     "dur": 1.4,
+     "acorde": [
+      "B3",
+      "E4",
+      "G4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Mim"
+    },
+    {
+     "t": 81.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 82.5,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 84.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 85.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 87.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 88.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 90.0,
+     "dur": 1.4,
+     "acorde": [
+      "D3",
+      "G3",
+      "B3"
+     ],
+     "vel": 0.34,
+     "cifrado": "Sol"
+    },
+    {
+     "t": 91.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    },
+    {
+     "t": 93.0,
+     "dur": 1.4,
+     "acorde": [
+      "E3",
+      "G3",
+      "C#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "La7"
+    },
+    {
+     "t": 94.5,
+     "dur": 1.4,
+     "acorde": [
+      "A3",
+      "D4",
+      "F#4"
+     ],
+     "vel": 0.34,
+     "cifrado": "Re"
+    }
+   ]
+  },
+  {
+   "nombre": "bajo",
+   "instrumento": "bajo",
+   "rol": "bajo",
+   "gainDb": -12.5,
+   "pan": 0.0,
+   "reverb": 0.05,
+   "seed": 404,
+   "notas": [
+    {
+     "t": 0.0,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 1.0,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 1.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 2.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 3.0,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 4.0,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 4.5,
+     "dur": 0.9,
+     "nota": "G1",
+     "vel": 0.8
+    },
+    {
+     "t": 5.5,
+     "dur": 0.45,
+     "nota": "D2",
+     "vel": 0.52
+    },
+    {
+     "t": 6.0,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 7.0,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 7.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 8.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 9.0,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 10.0,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 10.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 11.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 12.0,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 13.0,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 13.5,
+     "dur": 0.9,
+     "nota": "B1",
+     "vel": 0.8
+    },
+    {
+     "t": 14.5,
+     "dur": 0.45,
+     "nota": "F#2",
+     "vel": 0.52
+    },
+    {
+     "t": 15.0,
+     "dur": 0.9,
+     "nota": "E2",
+     "vel": 0.8
+    },
+    {
+     "t": 16.0,
+     "dur": 0.45,
+     "nota": "B1",
+     "vel": 0.52
+    },
+    {
+     "t": 16.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 17.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 18.0,
+     "dur": 0.9,
+     "nota": "G1",
+     "vel": 0.8
+    },
+    {
+     "t": 19.0,
+     "dur": 0.45,
+     "nota": "D2",
+     "vel": 0.52
+    },
+    {
+     "t": 19.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 20.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 21.0,
+     "dur": 0.9,
+     "nota": "E2",
+     "vel": 0.8
+    },
+    {
+     "t": 22.0,
+     "dur": 0.45,
+     "nota": "B1",
+     "vel": 0.52
+    },
+    {
+     "t": 22.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 23.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 24.0,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 25.0,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 25.5,
+     "dur": 0.9,
+     "nota": "B1",
+     "vel": 0.8
+    },
+    {
+     "t": 26.5,
+     "dur": 0.45,
+     "nota": "F#2",
+     "vel": 0.52
+    },
+    {
+     "t": 27.0,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 28.0,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 28.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 29.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 30.0,
+     "dur": 0.9,
+     "nota": "G1",
+     "vel": 0.8
+    },
+    {
+     "t": 31.0,
+     "dur": 0.45,
+     "nota": "D2",
+     "vel": 0.52
+    },
+    {
+     "t": 31.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 32.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 33.0,
+     "dur": 0.9,
+     "nota": "B1",
+     "vel": 0.8
+    },
+    {
+     "t": 34.0,
+     "dur": 0.45,
+     "nota": "F#2",
+     "vel": 0.52
+    },
+    {
+     "t": 34.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 35.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 36.0,
+     "dur": 0.9,
+     "nota": "G1",
+     "vel": 0.8
+    },
+    {
+     "t": 37.0,
+     "dur": 0.45,
+     "nota": "D2",
+     "vel": 0.52
+    },
+    {
+     "t": 37.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 38.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 39.0,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 40.0,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 40.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 41.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 42.0,
+     "dur": 0.9,
+     "nota": "B1",
+     "vel": 0.8
+    },
+    {
+     "t": 43.0,
+     "dur": 0.45,
+     "nota": "F#2",
+     "vel": 0.52
+    },
+    {
+     "t": 43.5,
+     "dur": 0.9,
+     "nota": "E2",
+     "vel": 0.8
+    },
+    {
+     "t": 44.5,
+     "dur": 0.45,
+     "nota": "B1",
+     "vel": 0.52
+    },
+    {
+     "t": 45.0,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 46.0,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 46.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 47.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 48.0,
+     "dur": 0.9,
+     "nota": "G1",
+     "vel": 0.8
+    },
+    {
+     "t": 49.0,
+     "dur": 0.45,
+     "nota": "D2",
+     "vel": 0.52
+    },
+    {
+     "t": 49.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 50.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 51.0,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 52.0,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 52.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 53.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 54.0,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 55.0,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 55.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 56.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 57.0,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 58.0,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 58.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 59.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 60.0,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 61.0,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 61.5,
+     "dur": 0.9,
+     "nota": "B1",
+     "vel": 0.8
+    },
+    {
+     "t": 62.5,
+     "dur": 0.45,
+     "nota": "F#2",
+     "vel": 0.52
+    },
+    {
+     "t": 63.0,
+     "dur": 0.9,
+     "nota": "E2",
+     "vel": 0.8
+    },
+    {
+     "t": 64.0,
+     "dur": 0.45,
+     "nota": "B1",
+     "vel": 0.52
+    },
+    {
+     "t": 64.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 65.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 66.0,
+     "dur": 0.9,
+     "nota": "G1",
+     "vel": 0.8
+    },
+    {
+     "t": 67.0,
+     "dur": 0.45,
+     "nota": "D2",
+     "vel": 0.52
+    },
+    {
+     "t": 67.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 68.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 69.0,
+     "dur": 0.9,
+     "nota": "B1",
+     "vel": 0.8
+    },
+    {
+     "t": 70.0,
+     "dur": 0.45,
+     "nota": "F#2",
+     "vel": 0.52
+    },
+    {
+     "t": 70.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 71.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 72.0,
+     "dur": 0.9,
+     "nota": "G1",
+     "vel": 0.8
+    },
+    {
+     "t": 73.0,
+     "dur": 0.45,
+     "nota": "D2",
+     "vel": 0.52
+    },
+    {
+     "t": 73.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 74.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 75.0,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 76.0,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 76.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 77.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 78.0,
+     "dur": 0.9,
+     "nota": "B1",
+     "vel": 0.8
+    },
+    {
+     "t": 79.0,
+     "dur": 0.45,
+     "nota": "F#2",
+     "vel": 0.52
+    },
+    {
+     "t": 79.5,
+     "dur": 0.9,
+     "nota": "E2",
+     "vel": 0.8
+    },
+    {
+     "t": 80.5,
+     "dur": 0.45,
+     "nota": "B1",
+     "vel": 0.52
+    },
+    {
+     "t": 81.0,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 82.0,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 82.5,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 83.5,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 84.0,
+     "dur": 0.9,
+     "nota": "G1",
+     "vel": 0.8
+    },
+    {
+     "t": 85.0,
+     "dur": 0.45,
+     "nota": "D2",
+     "vel": 0.52
+    },
+    {
+     "t": 85.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 86.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 87.0,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 88.0,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 88.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 89.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 90.0,
+     "dur": 0.9,
+     "nota": "G1",
+     "vel": 0.8
+    },
+    {
+     "t": 91.0,
+     "dur": 0.45,
+     "nota": "D2",
+     "vel": 0.52
+    },
+    {
+     "t": 91.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 92.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    },
+    {
+     "t": 93.0,
+     "dur": 0.9,
+     "nota": "A1",
+     "vel": 0.8
+    },
+    {
+     "t": 94.0,
+     "dur": 0.45,
+     "nota": "E2",
+     "vel": 0.52
+    },
+    {
+     "t": 94.5,
+     "dur": 0.9,
+     "nota": "D2",
+     "vel": 0.8
+    },
+    {
+     "t": 95.5,
+     "dur": 0.45,
+     "nota": "A2",
+     "vel": 0.52
+    }
+   ]
+  },
+  {
+   "nombre": "percusion",
+   "instrumento": "cajon",
+   "rol": "percusion",
+   "gainDb": -11.5,
+   "pan": 0.18,
+   "reverb": 0.14,
+   "seed": 505,
+   "notas": [
+    {
+     "t": 6.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 7.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 7.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 8.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 6.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 6.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 7.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 7.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 8.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 8.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 9.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 10.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 10.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 11.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 9.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 9.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 10.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 10.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 11.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 11.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 12.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 13.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 13.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 14.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 12.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 12.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 13.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 13.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 14.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 14.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 15.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 16.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 16.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 17.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 15.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 15.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 16.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 16.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 17.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 17.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 18.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 19.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 19.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 20.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 18.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 18.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 19.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 19.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 20.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 20.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 21.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 22.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 22.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 23.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 21.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 21.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 22.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 22.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 23.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 23.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 24.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 25.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 25.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 26.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 24.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 24.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 25.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 25.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 26.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 26.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 27.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 28.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 28.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 29.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 27.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 27.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 28.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 28.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 29.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 29.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 30.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 31.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 31.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 32.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 30.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 30.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 31.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 31.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 32.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 32.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 33.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 34.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 34.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 35.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 33.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 33.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 34.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 34.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 35.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 35.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 36.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 37.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 37.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 38.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 36.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 36.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 37.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 37.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 38.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 38.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 39.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 40.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 40.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 41.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 39.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 39.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 40.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 40.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 41.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 41.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 42.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 43.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 43.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 44.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 42.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 42.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 43.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 43.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 44.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 44.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 45.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 46.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 46.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 47.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 45.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 45.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 46.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 46.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 47.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 47.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 48.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 49.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 49.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 50.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 48.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 48.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 49.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 49.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 50.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 50.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 51.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 52.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 52.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 53.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 51.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 51.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 52.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 52.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 53.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 53.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 54.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 55.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 55.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 56.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 54.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 54.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 55.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 55.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 56.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 56.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 57.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 58.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 58.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 59.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 57.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 57.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 58.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 58.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 59.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 59.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 60.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 61.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 61.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 62.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 60.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 60.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 61.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 61.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 62.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 62.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 63.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 64.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 64.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 65.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 63.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 63.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 64.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 64.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 65.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 65.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 66.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 67.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 67.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 68.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 66.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 66.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 67.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 67.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 68.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 68.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 69.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 70.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 70.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 71.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 69.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 69.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 70.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 70.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 71.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 71.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 72.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 73.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 73.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 74.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 72.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 72.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 73.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 73.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 74.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 74.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 75.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 76.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 76.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 77.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 75.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 75.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 76.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 76.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 77.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 77.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 78.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 79.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 79.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 80.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 78.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 78.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 79.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 79.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 80.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 80.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 81.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 82.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 82.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 83.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 81.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 81.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 82.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 82.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 83.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 83.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 84.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 85.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 85.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 86.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 84.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 84.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 85.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 85.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 86.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 86.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 87.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 88.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 88.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 89.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 87.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 87.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 88.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 88.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 89.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 89.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 90.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 91.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 91.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 92.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 90.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 90.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 91.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 91.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 92.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 92.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 93.0,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.8
+    },
+    {
+     "t": 94.5,
+     "dur": 0.5,
+     "golpe": "bombo",
+     "vel": 0.62
+    },
+    {
+     "t": 94.0,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.52
+    },
+    {
+     "t": 95.5,
+     "dur": 0.3,
+     "golpe": "cajon_canto",
+     "vel": 0.58
+    },
+    {
+     "t": 93.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 93.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 94.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 94.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.3
+    },
+    {
+     "t": 95.0,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    },
+    {
+     "t": 95.5,
+     "dur": 0.22,
+     "golpe": "shaker",
+     "vel": 0.17
+    }
+   ]
+  },
+  {
+   "nombre": "campanas",
+   "instrumento": "campana",
+   "rol": "melodia",
+   "gainDb": -13.5,
+   "pan": 0.58,
+   "reverb": 0.34,
+   "seed": 606,
+   "notas": [
+    {
+     "t": 0.0,
+     "dur": 2.6,
+     "nota": "D6",
+     "vel": 0.3
+    },
+    {
+     "t": 1.5,
+     "dur": 2.0,
+     "nota": "F#6",
+     "vel": 0.22
+    },
+    {
+     "t": 30.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 33.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 34.5,
+     "dur": 1.6,
+     "nota": "A5",
+     "vel": 0.2
+    },
+    {
+     "t": 36.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 39.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 40.5,
+     "dur": 1.6,
+     "nota": "A5",
+     "vel": 0.2
+    },
+    {
+     "t": 42.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 45.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 46.5,
+     "dur": 1.6,
+     "nota": "A5",
+     "vel": 0.2
+    },
+    {
+     "t": 48.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 51.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 52.5,
+     "dur": 1.6,
+     "nota": "A5",
+     "vel": 0.2
+    },
+    {
+     "t": 66.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 69.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 70.5,
+     "dur": 1.6,
+     "nota": "A5",
+     "vel": 0.2
+    },
+    {
+     "t": 72.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 75.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 76.5,
+     "dur": 1.6,
+     "nota": "A5",
+     "vel": 0.2
+    },
+    {
+     "t": 78.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 81.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 82.5,
+     "dur": 1.6,
+     "nota": "A5",
+     "vel": 0.2
+    },
+    {
+     "t": 84.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 87.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 88.5,
+     "dur": 1.6,
+     "nota": "A5",
+     "vel": 0.2
+    },
+    {
+     "t": 90.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 93.0,
+     "dur": 2.2,
+     "nota": "D6",
+     "vel": 0.26
+    },
+    {
+     "t": 94.5,
+     "dur": 1.6,
+     "nota": "A5",
+     "vel": 0.2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "nombre": "Catálogo musical de Audit Sound",
+  "nota": "Toda entrada debe declarar derechos.estado. El motor rechaza reproducir cualquier pista cuyo estado no esté resuelto (ver karaoke/engine/catalog.js).",
+  "canciones": [
+    {
+      "id": "ya-viene-el-ninito",
+      "titulo": "Ya viene el Niñito (ambientación Audit Sound)",
+      "compositor": "Audit Sound Music Studio",
+      "letrista": "Tradicional ecuatoriano (dominio público) y Audit Sound Music Studio",
+      "interprete": "Audit Sound Music Studio (síntesis)",
+      "arreglista": "Audit Sound Music Studio",
+      "genero": "villancico",
+      "coleccion": "Novena al Niño Jesús 2026",
+      "audio": {
+        "wav": "canciones/ya-viene-el-ninito/ya-viene-el-ninito.wav",
+        "mp3": "canciones/ya-viene-el-ninito/ya-viene-el-ninito.mp3"
+      },
+      "letras": {
+        "json": "canciones/ya-viene-el-ninito/ya-viene-el-ninito.letras.json",
+        "lrc": "canciones/ya-viene-el-ninito/ya-viene-el-ninito.lrc"
+      },
+      "acordes": {
+        "cifrado": "canciones/ya-viene-el-ninito/ya-viene-el-ninito.acordes.json",
+        "tono": "Re mayor"
+      },
+      "partitura": {
+        "fuente": "../studio/scores/ya_viene_el_ninito.py",
+        "musicxml": null,
+        "pdf": null
+      },
+      "tonalidad": "Re mayor",
+      "tempoBpm": 114,
+      "duracionSegundos": 54.579,
+      "instrumentacion": ["guitarra acústica", "piano", "campanas", "bajo", "cajón", "shaker"],
+      "derechos": {
+        "estado": "original-propio",
+        "licencia": "GPL-3.0-or-later (código) · CC BY-SA 4.0 (grabación y arreglo)",
+        "fuenteMelodia": "Composición original de Audit Sound Music Studio. NO es transcripción de la melodía de Salvador Bustamante Celi.",
+        "fuenteLetra": "Primer dístico: tradicional de dominio público (autores fallecidos en 1773 y 1935). Resto del texto: original del proyecto. Detalle frase a frase en studio/scores/ya_viene_el_ninito.py y en catalogo/LICENCIAS_Y_PROCEDENCIA.md",
+        "notas": "No se ha usado ninguna grabación comercial ni extracción de vídeo. La versión de Jorge Luis del Hierro y Mariela Condo se cita solo como referencia de estilo; ni su grabación, ni sus arreglos, ni sus voces se han copiado.",
+        "verificadoEl": "2026-12-14",
+        "verificadoPor": "Auditoría técnica Audit Sound (rama feature/audit-sound-karaoke-engine)"
+      },
+      "produccion": {
+        "motor": "Audit Sound Music Studio",
+        "version": "0.1.0",
+        "generadoEl": "2026-12-14",
+        "determinista": true,
+        "reproducir": "studio/producir.sh studio/scores/ya_viene_el_ninito.py ya-viene-el-ninito"
+      }
+    }
+  ]
+}

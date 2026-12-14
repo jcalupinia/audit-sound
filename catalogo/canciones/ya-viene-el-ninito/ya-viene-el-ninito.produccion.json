@@ -1,0 +1,104 @@
+{
+  "titulo": "Ya viene el Niñito (ambientación Audit Sound)",
+  "tempoBpm": 114.0,
+  "tonalidad": "Re mayor",
+  "transposicion": 0,
+  "compas": [
+    6,
+    8
+  ],
+  "audio": {
+    "ruta": "/home/user/audit-sound/catalogo/canciones/ya-viene-el-ninito/ya-viene-el-ninito.wav",
+    "bytes": 15718778,
+    "segundos": 54.579,
+    "sr": 48000,
+    "bits": 24,
+    "canales": 2
+  },
+  "mezcla": {
+    "pistas": [
+      {
+        "pista": "melodia-guia",
+        "instrumento": "piano",
+        "rol": "melodia",
+        "notas": 89,
+        "gainDb": -6.5,
+        "pan": 0.0,
+        "envioReverb": 0.18,
+        "picoDbfs": -0.59
+      },
+      {
+        "pista": "guitarra-1",
+        "instrumento": "guitarra",
+        "rol": "acompanamiento",
+        "notas": 128,
+        "gainDb": -7.5,
+        "pan": -0.52,
+        "envioReverb": 0.22,
+        "picoDbfs": -0.94
+      },
+      {
+        "pista": "piano-acordes",
+        "instrumento": "piano",
+        "rol": "acompanamiento",
+        "notas": 60,
+        "gainDb": -13.0,
+        "pan": 0.4,
+        "envioReverb": 0.24,
+        "picoDbfs": -3.38
+      },
+      {
+        "pista": "bajo",
+        "instrumento": "bajo",
+        "rol": "bajo",
+        "notas": 128,
+        "gainDb": -12.5,
+        "pan": 0.0,
+        "envioReverb": 0.05,
+        "picoDbfs": 0.6
+      },
+      {
+        "pista": "percusion",
+        "instrumento": "cajon",
+        "rol": "percusion",
+        "notas": 300,
+        "gainDb": -11.5,
+        "pan": 0.18,
+        "envioReverb": 0.14,
+        "picoDbfs": 0.08
+      },
+      {
+        "pista": "campanas",
+        "instrumento": "campana",
+        "rol": "melodia",
+        "notas": 29,
+        "gainDb": -13.5,
+        "pan": 0.58,
+        "envioReverb": 0.34,
+        "picoDbfs": -7.81
+      }
+    ],
+    "reverb": "bus de envío único (sala compartida)"
+  },
+  "master": {
+    "picoDbfs": -1.0,
+    "lufsAprox": -13.96,
+    "offsetContinua": [
+      -0.0,
+      -0.0
+    ],
+    "objetivoLufs": -14.0,
+    "reduccionCompresorDb": 2.21,
+    "ajusteNivelDb": 6.31,
+    "notaLufs": "Aproximacion BS.1770 sin puerta relativa; orientativa, no certificable."
+  },
+  "letras": {
+    "frases": 14,
+    "palabras": 38,
+    "metodoSincronizacion": "derivado-de-partitura (exacto, no estimado)",
+    "primeraFrase": 2.895,
+    "ultimaFrase": 45.789
+  },
+  "acordes": 64,
+  "determinista": true
+}

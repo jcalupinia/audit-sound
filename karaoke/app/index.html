@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>Audit Sound · Karaoke Engine</title>
+<link rel="stylesheet" href="../ui/karaoke.css">
+<style>
+  /* Estilos del reproductor de referencia. El motor y su CSS son
+     independientes de esta pagina: aqui solo se monta la carcasa. */
+  :root {
+    --fondo: #0a0e14;
+    --panel: #121822;
+    --borde: #1e2733;
+    --tinta: #e8edf4;
+    --tenue: #7d8898;
+    --acento: #ffc857;
+    --ok: #4ec9a5;
+    --aviso: #e8975a;
+    --tactil: 44px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--fondo);
+    color: var(--tinta);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    /* La columna implicita de un grid se dimensiona al max-content de sus
+       hijos: sin esto, la cabecera (con su insignia y titulo sin cortes)
+       estiraba toda la pagina a 552 px en un telefono de 390 px. */
+    grid-template-columns: minmax(0, 1fr);
+    overscroll-behavior: none;
+  }
+
+  header {
+    display: flex; align-items: center; gap: .8rem; min-width: 0;
+    padding: .7rem clamp(.8rem, 3vw, 1.6rem);
+    border-bottom: 1px solid var(--borde);
+    background: var(--panel);
+    padding-top: max(.7rem, env(safe-area-inset-top));
+  }
+  .marca { font-weight: 700; letter-spacing: .02em; font-size: .95rem; white-space: nowrap; }
+  .marca span { color: var(--acento); }
+  .titulo-obra { flex: 1; min-width: 0; }
+  .titulo-obra h1 {
+    margin: 0; font-size: clamp(.85rem, 2.4vw, 1.05rem); font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .titulo-obra p { margin: .12rem 0 0; font-size: .74rem; color: var(--tenue);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .insignia {
+    font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+    padding: .28rem .55rem; border-radius: 999px; white-space: nowrap;
+    border: 1px solid currentColor;
+  }
+  .insignia.ok { color: var(--ok); }
+  .insignia.aviso { color: var(--aviso); }
+
+  #letra { min-height: 0; min-width: 0; }
+
+  footer {
+    min-width: 0;
+    border-top: 1px solid var(--borde);
+    background: var(--panel);
+    padding: .5rem clamp(.8rem, 3vw, 1.6rem) max(.6rem, env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: .45rem;
+  }
+
+  .reloj { display: flex; justify-content: space-between; font-size: .72rem;
+    color: var(--tenue); font-variant-numeric: tabular-nums; }
+
+  .controles { display: flex; align-items: center; gap: .3rem; flex-wrap: wrap; min-width: 0; }
+
+  button {
+    min-width: var(--tactil); min-height: var(--tactil);
+    border: 1px solid var(--borde); border-radius: 10px;
+    background: #192230; color: var(--tinta);
+    font-size: .9rem; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 .6rem; transition: background .12s ease, border-color .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:hover:not(:disabled) { background: #212c3c; }
+  button:disabled { opacity: .38; cursor: not-allowed; }
+  button[aria-pressed="true"] { background: var(--acento); color: #1a1205; border-color: var(--acento); }
+  button:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+  button.principal { min-width: 58px; font-size: 1.15rem; }
+
+  .grupo { display: flex; align-items: center; gap: .35rem; }
+  .grupo > label { font-size: .7rem; color: var(--tenue); white-space: nowrap; }
+  .sep { flex: 1 1 auto; min-width: .4rem; }
+
+  input[type="range"] { width: 92px; accent-color: var(--acento); height: var(--tactil); }
+
+  .lectura { font-size: .72rem; color: var(--tenue); font-variant-numeric: tabular-nums;
+    min-width: 3.1em; text-align: center; }
+
+  dialog {
+    border: 1px solid var(--borde); border-radius: 14px; background: var(--panel);
+    color: var(--tinta); padding: 0; max-width: min(560px, 92vw); width: 100%;
+  }
+  dialog::backdrop { background: rgba(0,0,0,.72); }
+  dialog h2 { margin: 0; padding: 1rem 1.2rem; border-bottom: 1px solid var(--borde); font-size: 1rem; }
+  .lista { list-style: none; margin: 0; padding: .5rem; max-height: 55vh; overflow-y: auto; }
+  .lista li { margin: 0; }
+  .lista button { width: 100%; justify-content: flex-start; text-align: left;
+    min-height: 56px; margin-bottom: .3rem; flex-direction: column; align-items: flex-start;
+    gap: .15rem; padding: .5rem .7rem; }
+  .lista small { font-weight: 400; color: var(--tenue); font-size: .72rem; }
+  .cierre { padding: .7rem 1.2rem 1rem; display: flex; justify-content: flex-end; }
+
+  #aviso {
+    display: none; margin: 0; padding: .55rem clamp(.8rem,3vw,1.6rem);
+    background: #2a1f10; color: var(--aviso); font-size: .76rem;
+    border-bottom: 1px solid var(--borde);
+  }
+  #aviso.visible { display: block; }
+
+  .ficha { padding: .2rem 1.2rem 1rem; font-size: .8rem; line-height: 1.6; color: var(--tenue); }
+  .ficha dt { color: var(--tinta); font-weight: 600; margin-top: .5rem; }
+  .ficha dd { margin: 0 0 .1rem; }
+
+  /* En pantallas estrechas la insignia de derechos se abrevia en lugar de
+     empujar el titulo fuera de la pantalla. */
+  @media (max-width: 560px) {
+    .grupo.compacto { display: none; }
+    .marca { display: none; }
+    .insignia { max-width: 7.5em; overflow: hidden; text-overflow: ellipsis; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="marca">AUDIT<span>SOUND</span></div>
+  <div class="titulo-obra">
+    <h1 id="t-titulo">Karaoke Engine</h1>
+    <p id="t-detalle">Selecciona una canción del catálogo</p>
+  </div>
+  <span id="t-derechos" class="insignia ok" hidden></span>
+  <button id="b-catalogo" title="Catálogo (C)" aria-label="Abrir catálogo">☰</button>
+  <button id="b-ficha" title="Ficha y derechos (I)" aria-label="Ficha de la obra">ⓘ</button>
+</header>
+
+<p id="aviso" role="status"></p>
+
+<div id="letra" tabindex="0" aria-label="Letra sincronizada"></div>
+
+<footer>
+  <div id="progreso"></div>
+  <div class="reloj"><span id="t-pos">0:00</span><span id="t-frase"></span><span id="t-dur">0:00</span></div>
+
+  <div class="controles">
+    <button id="b-prev" title="Frase anterior (←)" aria-label="Frase anterior">⏮</button>
+    <button id="b-play" class="principal" title="Reproducir o pausar (espacio)" aria-label="Reproducir">▶</button>
+    <button id="b-next" title="Frase siguiente (→)" aria-label="Frase siguiente">⏭</button>
+    <button id="b-repetir" title="Repetir: ninguna / canción / frase (R)" aria-pressed="false" aria-label="Modo de repetición">🔁</button>
+    <button id="b-acordes" title="Mostrar acordes (A)" aria-pressed="false" aria-label="Mostrar acordes">♯</button>
+
+    <span class="sep"></span>
+
+    <div class="grupo compacto">
+      <label for="r-vol">Vol</label>
+      <input id="r-vol" type="range" min="0" max="100" value="85" aria-label="Volumen">
+    </div>
+    <div class="grupo compacto">
+      <label for="r-vel">Vel</label>
+      <input id="r-vel" type="range" min="70" max="130" step="5" value="100" aria-label="Velocidad">
+      <span id="t-vel" class="lectura">1.00×</span>
+    </div>
+    <div class="grupo">
+      <button id="b-tono-menos" title="Bajar medio tono" aria-label="Bajar medio tono">♭</button>
+      <span id="t-tono" class="lectura">0</span>
+      <button id="b-tono-mas" title="Subir medio tono" aria-label="Subir medio tono">♯</button>
+    </div>
+  </div>
+</footer>
+
+<dialog id="d-catalogo">
+  <h2>Catálogo musical</h2>
+  <ul id="lista" class="lista"></ul>
+  <div class="cierre"><button onclick="document.getElementById('d-catalogo').close()">Cerrar</button></div>
+</dialog>
+
+<dialog id="d-ficha">
+  <h2>Ficha de la obra</h2>
+  <dl id="ficha" class="ficha"></dl>
+  <div class="cierre"><button onclick="document.getElementById('d-ficha').close()">Cerrar</button></div>
+</dialog>
+
+<script type="module">
+import { parseLyrics } from '../engine/lyrics.js';
+import { KaraokePlayer } from '../engine/player.js';
+import { GraphAudio } from '../engine/adapters.js';
+import { Catalogo, resumenDerechos } from '../engine/catalog.js';
+import { KaraokeRenderer, BarraProgreso, formatoReloj } from '../ui/renderer.js';
+
+const $ = (id) => document.getElementById(id);
+const avisar = (txt) => { const a = $('aviso'); a.textContent = txt || ''; a.classList.toggle('visible', !!txt); };
+
+const audio = new GraphAudio();
+const player = new KaraokePlayer(audio);
+const vista = new KaraokeRenderer($('letra'), { mostrarAcordes: false, cuentaAtras: null });
+const barra = new BarraProgreso($('progreso'), { onSeek: (s) => player.seek(s) });
+
+let catalogo = null;
+let grafoListo = false;
+let modos = ['off', 'song', 'line'];
+let modoIdx = 0;
+
+// ------------------------------------------------------------- arranque
+
+try {
+  const res = await fetch('../../catalogo/catalogo.json');
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  catalogo = new Catalogo(await res.json(), { baseUrl: '../../catalogo' });
+  pintarCatalogo();
+  if (catalogo.reproducibles.length) await cargar(catalogo.reproducibles[0]);
+} catch (err) {
+  avisar(`No se pudo leer el catálogo: ${err.message}. Sirve la carpeta por HTTP (no abras el archivo con file://).`);
+}
+
+function pintarCatalogo() {
+  const ul = $('lista');
+  ul.textContent = '';
+  for (const s of catalogo.reproducibles) {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.innerHTML = `<span>${escapar(s.titulo)}</span>`;
+    const small = document.createElement('small');
+    small.textContent = [s.genero, s.coleccion, s.tonalidad, s.tempoBpm ? `${s.tempoBpm} bpm` : null]
+      .filter(Boolean).join(' · ');
+    b.appendChild(small);
+    b.onclick = async () => { $('d-catalogo').close(); await cargar(s); await arrancar(); };
+    li.appendChild(b);
+    ul.appendChild(li);
+  }
+  if (catalogo.bloqueadas.length) {
+    const li = document.createElement('li');
+    li.innerHTML = `<small style="display:block;padding:.6rem .7rem">
+      ${catalogo.bloqueadas.length} pista(s) ocultas: derechos sin resolver.</small>`;
+    ul.appendChild(li);
+  }
+}
+
+async function cargar(song) {
+  avisar('');
+  const ruta = song.letras.json || song.letras.lrc || song.letras.vtt;
+  const res = await fetch(ruta);
+  if (!res.ok) { avisar(`No se pudo leer la letra: ${ruta}`); return; }
+  const crudo = ruta.endsWith('.json') ? await res.json() : await res.text();
+  const timeline = parseLyrics(crudo);
+
+  await player.load(song, timeline);
+  vista.montar(timeline);
+  barra.marcarFrases(timeline, player.duration);
+
+  $('t-titulo').textContent = song.titulo;
+  $('t-detalle').textContent = [song.compositor, song.tonalidad, song.tempoBpm ? `${song.tempoBpm} bpm` : null]
+    .filter(Boolean).join(' · ');
+  $('t-dur').textContent = formatoReloj(player.duration);
+
+  const d = resumenDerechos(song);
+  const ins = $('t-derechos');
+  ins.textContent = d.etiqueta;
+  ins.className = `insignia ${d.reproducible ? 'ok' : 'aviso'}`;
+  ins.hidden = false;
+
+  pintarFicha(song, d);
+  vista.limpiar();
+  vista.render(player.sync.stateAt(0));
+}
+
+function pintarFicha(song, d) {
+  const dl = $('ficha');
+  const filas = [
+    ['Título', song.titulo],
+    ['Música', song.compositor],
+    ['Letra', song.letrista],
+    ['Arreglo', song.arreglista],
+    ['Intérprete', song.interprete],
+    ['Género / colección', [song.genero, song.coleccion].filter(Boolean).join(' · ')],
+    ['Tonalidad / tempo', [song.tonalidad, song.tempoBpm && `${song.tempoBpm} bpm`].filter(Boolean).join(' · ')],
+    ['Estado de derechos', d.etiqueta],
+    ['Licencia', d.licencia],
+    ['Origen de la música', song.derechos?.fuenteMelodia],
+    ['Origen de la letra', song.derechos?.fuenteLetra],
+    ['Notas', song.derechos?.notas],
+    ['Verificado', [song.derechos?.verificadoEl, song.derechos?.verificadoPor].filter(Boolean).join(' · ')],
+  ];
+  dl.textContent = '';
+  for (const [k, v] of filas) {
+    if (!v) continue;
+    const dt = document.createElement('dt'); dt.textContent = k;
+    const dd = document.createElement('dd'); dd.textContent = v;
+    dl.append(dt, dd);
+  }
+}
+
+// ------------------------------------------------------------ reproducción
+
+async function arrancar() {
+  if (!grafoListo) {
+    // El AudioContext solo puede abrirse desde un gesto del usuario.
+    const independiente = await audio.enableGraph();
+    grafoListo = true;
+    if (!independiente) {
+      avisar('Transposición sin worklet: al cambiar el tono también cambiará la velocidad.');
+    }
+  }
+  await player.play();
+}
+
+player.on('state', (s) => {
+  barra.actualizar(player.currentTime, player.duration);
+  $('t-pos').textContent = formatoReloj(player.currentTime);
+  $('t-frase').textContent = s.lineIndex >= 0
+    ? `frase ${s.lineIndex + 1} de ${player.sync.lineCount}`
+    : (s.nextLine ? `entra la frase ${s.nextLine.index + 1}` : '');
+  vista.render(s);
+});
+
+player.on('play', () => { $('b-play').textContent = '⏸'; $('b-play').setAttribute('aria-label', 'Pausar'); });
+player.on('pause', () => { $('b-play').textContent = '▶'; $('b-play').setAttribute('aria-label', 'Reproducir'); });
+player.on('ended', () => { $('b-play').textContent = '▶'; });
+player.on('error', (e) => avisar(`Error de reproducción: ${e.message || e}`));
+
+vista.alPulsarFrase((i) => player.seekToLine(i));
+
+// --------------------------------------------------------------- controles
+
+$('b-play').onclick = () => (player.playing ? player.pause() : arrancar());
+$('b-prev').onclick = () => player.previousLine();
+$('b-next').onclick = () => player.nextLine();
+$('b-catalogo').onclick = () => $('d-catalogo').showModal();
+$('b-ficha').onclick = () => $('d-ficha').showModal();
+
+$('b-repetir').onclick = (ev) => {
+  modoIdx = (modoIdx + 1) % modos.length;
+  const modo = modos[modoIdx];
+  player.setRepeat(modo);
+  ev.currentTarget.setAttribute('aria-pressed', String(modo !== 'off'));
+  ev.currentTarget.textContent = modo === 'line' ? '🔂' : '🔁';
+  ev.currentTarget.title = `Repetir: ${{ off: 'ninguna', song: 'canción', line: 'frase' }[modo]}`;
+};
+
+$('b-acordes').onclick = (ev) => {
+  const activo = ev.currentTarget.getAttribute('aria-pressed') !== 'true';
+  ev.currentTarget.setAttribute('aria-pressed', String(activo));
+  vista.opt.mostrarAcordes = activo;
+  if (player.sync) { vista.montar(player.sync.timeline); vista.render(player.sync.stateAt(player.currentTime)); }
+};
+
+$('r-vol').oninput = (ev) => player.setVolume(ev.target.value / 100);
+$('r-vel').oninput = (ev) => {
+  const v = player.applySpeed(ev.target.value / 100);
+  $('t-vel').textContent = `${v.toFixed(2)}×`;
+};
+
+const aplicarTono = (delta) => {
+  const r = player.applyTranspose(player.semitones + delta);
+  $('t-tono').textContent = r.semitones > 0 ? `+${r.semitones}` : String(r.semitones);
+  if (r.semitones !== 0 && !r.independent) {
+    avisar('Este dispositivo no puede separar tono y velocidad: la pista también sonará más rápida o más lenta.');
+  } else if (r.semitones === 0) {
+    avisar('');
+  }
+};
+$('b-tono-mas').onclick = () => aplicarTono(1);
+$('b-tono-menos').onclick = () => aplicarTono(-1);
+
+// Teclado: imprescindible en ordenador y en mando de televisor.
+addEventListener('keydown', (ev) => {
+  if (ev.target.matches('input, button, dialog')) {
+    if (ev.key !== ' ') return;
+  }
+  const acciones = {
+    ' ': () => (player.playing ? player.pause() : arrancar()),
+    ArrowLeft: () => player.previousLine(),
+    ArrowRight: () => player.nextLine(),
+    ArrowUp: () => { $('r-vol').value = Math.min(100, +$('r-vol').value + 5); $('r-vol').oninput({ target: $('r-vol') }); },
+    ArrowDown: () => { $('r-vol').value = Math.max(0, +$('r-vol').value - 5); $('r-vol').oninput({ target: $('r-vol') }); },
+    r: () => $('b-repetir').click(),
+    a: () => $('b-acordes').click(),
+    c: () => $('d-catalogo').showModal(),
+    i: () => $('d-ficha').showModal(),
+  };
+  const fn = acciones[ev.key] || acciones[ev.key.toLowerCase()];
+  if (fn) { fn(); ev.preventDefault(); }
+});
+
+function escapar(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Expuesto para las pruebas automatizadas de navegador.
+window.__ASK = { player, vista, barra, get catalogo() { return catalogo; }, arrancar };
+</script>
+</body>
+</html>
