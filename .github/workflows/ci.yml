@@ -85,6 +85,12 @@ jobs:
           node-version: '20'
       - name: Instalar Playwright y Chromium
         run: |
+          # «--with-deps» ejecuta apt-get update, y el repositorio de Microsoft que trae
+          # la imagen del runner devuelve 403 de forma intermitente (visto el 2026-12-14
+          # en dos trabajos distintos: «no rule allows» no, un 403 del propio servidor).
+          # Ese fallo tumbaba el paso entero con código 100. El proyecto no instala nada
+          # de ese repositorio, asi que se quita antes de actualizar los indices.
+          sudo rm -f /etc/apt/sources.list.d/microsoft* || true
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: EQ del motor profesional (WASM) desde la consola v0.6 — el agudo no se pierde (H-01)
@@ -131,12 +137,20 @@ jobs:
         run: node karaoke/tests/player_test.mjs
       - name: Instalar Playwright y Chromium
         run: |
+          # «--with-deps» ejecuta apt-get update, y el repositorio de Microsoft que trae
+          # la imagen del runner devuelve 403 de forma intermitente (visto el 2026-12-14
+          # en dos trabajos distintos: «no rule allows» no, un 403 del propio servidor).
+          # Ese fallo tumbaba el paso entero con código 100. El proyecto no instala nada
+          # de ese repositorio, asi que se quita antes de actualizar los indices.
+          sudo rm -f /etc/apt/sources.list.d/microsoft* || true
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: Reproductor de referencia en Chromium real (sincronia, barrido, movil, sin errores JS)
         run: node karaoke/tests/karaoke_e2e.mjs
       - name: Componente <audit-karaoke> integrado en una pagina ajena (Shadow DOM, eventos, API)
         run: node karaoke/tests/componente_e2e.mjs
+      - name: Configuracion de despliegue — el servidor de deploy/pro sirve el karaoke (MIME, rangos 206, COOP/COEP)
+        run: node deploy/pro/karaoke_deploy_test.mjs
 
   studio:
     name: Music Studio (sintesis, mezcla y produccion del piloto)
@@ -180,6 +194,12 @@ jobs:
           node-version: '20'
       - name: Instalar Playwright y Chromium
         run: |
+          # «--with-deps» ejecuta apt-get update, y el repositorio de Microsoft que trae
+          # la imagen del runner devuelve 403 de forma intermitente (visto el 2026-12-14
+          # en dos trabajos distintos: «no rule allows» no, un 403 del propio servidor).
+          # Ese fallo tumbaba el paso entero con código 100. El proyecto no instala nada
+          # de ese repositorio, asi que se quita antes de actualizar los indices.
+          sudo rm -f /etc/apt/sources.list.d/microsoft* || true
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
       - name: Mezcla por GPU y respaldo 2D, transiciones, efectos, texto, logo y biblioteca persistente
@@ -267,6 +287,12 @@ jobs:
           python-version: '3.12'
       - name: Playwright, Chromium y dependencias del agente
         run: |
+          # «--with-deps» ejecuta apt-get update, y el repositorio de Microsoft que trae
+          # la imagen del runner devuelve 403 de forma intermitente (visto el 2026-12-14
+          # en dos trabajos distintos: «no rule allows» no, un 403 del propio servidor).
+          # Ese fallo tumbaba el paso entero con código 100. El proyecto no instala nada
+          # de ese repositorio, asi que se quita antes de actualizar los indices.
+          sudo rm -f /etc/apt/sources.list.d/microsoft* || true
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps chromium
           python -c "import tomllib; d = tomllib.load(open('services/dj-agent/pyproject.toml', 'rb')); print('\n'.join(d['project']['dependencies'] + d['project']['optional-dependencies']['dev']))" > "$RUNNER_TEMP/agente-req.txt"

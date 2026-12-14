@@ -24,6 +24,14 @@ RUN rm -f /app/web/bridge_test.html /app/web/bridge_browser_test.js \
           /app/web/*_test.js /app/web/*.mjs /app/web/serve_coop.js /app/web/track.wav 2>/dev/null || true
 # Motor WASM recién compilado.
 COPY --from=wasm /src/wasm/build/audit_engine.js /src/wasm/build/audit_engine.wasm /app/web/
+# Karaoke Engine y catálogo musical, servidos en /karaoke/ y /catalogo/.
+# Se copia el catálogo entero, WAV maestro incluido: así lo que anuncia
+# catalogo.json existe de verdad y no hay rutas muertas. El reproductor pide el
+# MP3 (player.js: song.audio.mp3 || song.audio.wav), de modo que el WAV solo se
+# descarga si alguien lo pide a propósito.
+COPY karaoke/ /app/web/karaoke/
+COPY catalogo/ /app/web/catalogo/
+RUN rm -rf /app/web/karaoke/tests
 COPY deploy/pro/server.js /app/server.js
 ENV WEB_ROOT=/app/web PORT=80
 EXPOSE 80

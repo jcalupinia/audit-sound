@@ -188,7 +188,16 @@ const TYPES = {
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp',
   '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.map': 'application/json',
   '.webmanifest': 'application/manifest+json',
+  // Catálogo musical del Karaoke Engine.
+  '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg',
+  '.oga': 'audio/ogg', '.m4a': 'audio/mp4', '.opus': 'audio/opus',
+  '.lrc': 'text/plain; charset=utf-8', '.vtt': 'text/vtt; charset=utf-8',
 };
+
+// Tipos que se sirven por rangos (HTTP 206). Sin esto, <audio> descarga el archivo
+// entero antes de poder saltar a un punto, y en el karaoke «frase siguiente» no
+// funciona hasta que ha cargado todo.
+const RANGO = new Set(['.mp3', '.wav', '.ogg', '.oga', '.m4a', '.opus', '.mp4', '.webm']);
 
 function headers(type) {
   return {
@@ -358,9 +367,47 @@ const server = http.createServer((req, res) => {
       });
       return;
     }
-    send(res, 200, buf, TYPES[path.extname(file)] || 'application/octet-stream');
+    const ext = path.extname(file);
+    const tipo = TYPES[ext] || 'application/octet-stream';
+    if (!RANGO.has(ext)) return send(res, 200, buf, tipo);
+    enviarRango(req, res, buf, tipo);
   });
 });
+
+// Responde una petición de medios, con rango o sin él. Solo un intervalo: es lo que
+// piden los navegadores para <audio>, y basta para saltar dentro de la pista.
+function enviarRango(req, res, buf, tipo) {
+  const base = { ...headers(tipo), 'Accept-Ranges': 'bytes' };
+  const cabecera = req.headers.range;
+  if (!cabecera) {
+    res.writeHead(200, { ...base, 'Content-Length': String(buf.length) });
+    return res.end(req.method === 'HEAD' ? undefined : buf);
+  }
+  const m = /^bytes=(\d*)-(\d*)$/.exec(String(cabecera).trim());
+  if (!m || (m[1] === '' && m[2] === '')) {
+    res.writeHead(416, { ...base, 'Content-Range': `bytes */${buf.length}` });
+    return res.end();
+  }
+  let inicio, fin;
+  if (m[1] === '') {                       // bytes=-500 -> los últimos 500
+    const n = Math.min(Number(m[2]), buf.length);
+    inicio = buf.length - n; fin = buf.length - 1;
+  } else {
+    inicio = Number(m[1]);
+    fin = m[2] === '' ? buf.length - 1 : Math.min(Number(m[2]), buf.length - 1);
+  }
+  if (!Number.isFinite(inicio) || !Number.isFinite(fin) || inicio > fin || inicio >= buf.length) {
+    res.writeHead(416, { ...base, 'Content-Range': `bytes */${buf.length}` });
+    return res.end();
+  }
+  const trozo = buf.subarray(inicio, fin + 1);
+  res.writeHead(206, {
+    ...base,
+    'Content-Range': `bytes ${inicio}-${fin}/${buf.length}`,
+    'Content-Length': String(trozo.length),
+  });
+  res.end(req.method === 'HEAD' ? undefined : trozo);
+}
 
 server.on('upgrade', (req, socket, head) => {
   const u = new URL(req.url || '/', `http://localhost:${PORT}`);
