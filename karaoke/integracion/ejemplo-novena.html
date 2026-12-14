@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integración del Karaoke Engine en una página de novena</title>
+<style>
+  /* Estilos DE LA PAGINA ANFITRIONA, no del motor. Se incluyen para demostrar
+     que el componente convive con una maquetacion ajena sin alterarla: su
+     Shadow DOM aisla los estilos en ambas direcciones. */
+  :root { --papel: #fbf7ef; --tinta: #2b2419; --tenue: #7c705c; --filete: #e0d6c2; --realce: #9a3412; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--papel); color: var(--tinta);
+    font-family: Georgia, "Times New Roman", serif; line-height: 1.75;
+  }
+  .hoja { max-width: 46rem; margin: 0 auto; padding: 2rem 1.2rem 5rem; }
+  .cinta { text-align: center; border-bottom: 2px solid var(--filete); padding-bottom: 1.2rem; margin-bottom: 2rem; }
+  .cinta h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.3rem); letter-spacing: .01em; }
+  .cinta p { margin: .3rem 0 0; color: var(--tenue); font-size: .9rem; font-style: italic; }
+  h2 { font-size: 1.15rem; margin: 2.2rem 0 .6rem; color: var(--realce); }
+  .estampa {
+    width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--filete); border-radius: 6px;
+    display: grid; place-items: center; background: #f3ece0; color: var(--tenue);
+    font-size: .8rem; font-style: italic; text-align: center; padding: 1rem;
+  }
+  .reservado {
+    border: 1px dashed var(--filete); border-radius: 6px; padding: 1rem 1.1rem;
+    color: var(--tenue); font-size: .88rem; font-style: italic; background: #f8f3e9;
+  }
+  .nota {
+    border-left: 4px solid var(--realce); background: #f6efe2; padding: .9rem 1.1rem;
+    font-size: .85rem; font-style: normal; margin: 1.6rem 0;
+  }
+  .nota strong { color: var(--realce); }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .85em;
+         background: #efe7d8; padding: .1em .35em; border-radius: 3px; }
+  pre { background: #efe7d8; padding: .9rem; border-radius: 6px; overflow-x: auto; font-size: .8rem; line-height: 1.5; }
+  footer { border-top: 1px solid var(--filete); margin-top: 3rem; padding-top: 1rem;
+           font-size: .78rem; color: var(--tenue); }
+  audit-karaoke { margin: 1rem 0 2rem; --as-alto: 34vh; }
+</style>
+</head>
+<body>
+<div class="hoja">
+
+  <div class="cinta">
+    <h1>Novena al Niño Jesús</h1>
+    <p>Página de DEMOSTRACIÓN de integración · no es la novena real</p>
+  </div>
+
+  <div class="nota">
+    <strong>Qué demuestra esta página.</strong>
+    El HTML final de la novena no está en este repositorio, así que esta página existe
+    únicamente para probar que el Karaoke Engine se inserta en una página ajena
+    <em>sin sustituir nada de lo que ya hay</em>. Todo lo que aparece con borde discontinuo
+    es un marcador de posición: ahí van los contenidos originales de la novena, que este
+    trabajo <strong>no modifica, no reescribe y no sustituye</strong>. Las nueve imágenes,
+    las lecturas bíblicas, las oraciones y las reflexiones se conservan tal cual.
+  </div>
+
+  <h2>Día primero</h2>
+
+  <div class="estampa">Marcador de posición de la estampa del día 1.<br>
+    Aquí va una de las nueve imágenes originales, sin modificar.</div>
+
+  <h2>Lectura y oración</h2>
+  <div class="reservado">
+    Marcador de posición del texto original del día: lectura bíblica, oración y reflexión.
+    Este trabajo no altera ni una palabra de estos contenidos, de modo que la página real
+    los conserva exactamente como están hoy.
+  </div>
+
+  <h2>Villancico del día</h2>
+  <p style="color:var(--tenue);font-size:.9rem">
+    El motor de karaoke se añade como un bloque más, entre la oración y el siguiente
+    apartado. La página anfitriona decide dónde va; el motor no impone estructura.
+  </p>
+
+  <!-- ↓↓↓ LA INTEGRACION COMPLETA ES ESTO: una etiqueta ↓↓↓ -->
+  <audit-karaoke
+      catalogo="../../catalogo/catalogo.json"
+      cancion="ya-viene-el-ninito"
+      acordes></audit-karaoke>
+  <!-- ↑↑↑ ------------------------------------------------ ↑↑↑ -->
+
+  <h2>Cómo se integra</h2>
+  <pre><code>&lt;script type="module" src="karaoke/integracion/audit-karaoke.js"&gt;&lt;/script&gt;
+
+&lt;audit-karaoke
+    catalogo="/catalogo/catalogo.json"
+    cancion="ya-viene-el-ninito"
+    acordes&gt;&lt;/audit-karaoke&gt;</code></pre>
+
+  <p style="font-size:.88rem">
+    Para añadir más villancicos al repertorio basta con una entrada nueva en
+    <code>catalogo/catalogo.json</code>: el componente no cambia. Para cambiar de canción
+    desde el guion de la novena, se reasigna el atributo
+    <code>cancion</code> o se llama a <code>el.cargarCancion('otro-id')</code>.
+  </p>
+
+  <h2>Enganche con el guion de la novena</h2>
+  <pre><code>const k = document.querySelector('audit-karaoke');
+k.addEventListener('as-frase',  e =&gt; console.log('frase', e.detail.indice, e.detail.texto));
+k.addEventListener('as-fin',    ()  =&gt; irAlSiguienteApartado());
+k.addEventListener('as-error',  e =&gt; avisar(e.detail.mensaje));</code></pre>
+
+  <h2>Reflexión final</h2>
+  <div class="reservado">
+    Marcador de posición del cierre original del día.
+  </div>
+
+  <footer>
+    Demostración de integración · Audit Sound Karaoke Engine.
+    La pista que suena es producción propia; su procedencia y licencia constan en
+    <code>catalogo/LICENCIAS_Y_PROCEDENCIA.md</code>.
+  </footer>
+</div>
+
+<script type="module" src="./audit-karaoke.js"></script>
+<script>
+  // Registro visible de los eventos, para la prueba automatizada y para que se
+  // vea que la pagina anfitriona puede reaccionar a la reproduccion.
+  window.__EVENTOS = [];
+  for (const ev of ['as-listo', 'as-frase', 'as-fin', 'as-error']) {
+    document.addEventListener(ev, (e) => window.__EVENTOS.push({ ev, detail: e.detail }));
+  }
+</script>
+</body>
+</html>

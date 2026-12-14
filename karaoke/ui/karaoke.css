@@ -1,0 +1,213 @@
+/* Audit Sound · Karaoke Engine — Hoja de estilos base.
+ *
+ * Define solo lo que el motor necesita para funcionar (capas del barrido,
+ * estados de frase, barra de progreso). El color y la tipografia salen de
+ * variables, de modo que un proyecto anfitrion -- la novena, por ejemplo --
+ * cambia el aspecto sin tocar el motor ni duplicar CSS.
+ *
+ * Adaptada a telefono, ordenador y televisor con un unico juego de reglas:
+ * el tamano del texto escala con la ventana y los controles mantienen un area
+ * tactil de 44 px, que es el minimo comodo en movil y el minimo legible a tres
+ * metros en un televisor.
+ */
+
+.as-karaoke {
+  /* --- paleta (sobrescribible desde el proyecto anfitrion) --- */
+  --as-k-fondo:        #0d1117;
+  --as-k-texto:        #8b97a8;
+  --as-k-texto-activo: #e8edf4;
+  --as-k-resalte:      #ffc857;
+  --as-k-cantada:      #566072;
+  --as-k-acorde:       #6fb3d2;
+  --as-k-barra:        #ffc857;
+  --as-k-pista-fondo:  rgba(255, 255, 255, .12);
+
+  /* --- metricas --- */
+  --as-k-frase:        clamp(1.25rem, 4.2vw, 2.6rem);
+  --as-k-frase-activa: clamp(1.6rem, 5.6vw, 3.4rem);
+  --as-k-interlinea:   1.35;
+  --as-k-tactil:       44px;
+
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--as-k-fondo);
+  color: var(--as-k-texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: var(--as-k-interlinea);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.as-karaoke::-webkit-scrollbar { display: none; }
+
+.as-k-pista {
+  display: flex;
+  flex-direction: column;
+  gap: .55em;
+  padding: 45% 1.2rem 0;      /* margen superior para poder centrar la 1.ª frase */
+  text-align: center;
+}
+.as-k-cola { height: 55%; min-height: 40vh; }
+
+/* ----------------------------------------------------------- las frases */
+
+.as-k-frase {
+  position: relative;
+  font-size: var(--as-k-frase);
+  font-weight: 600;
+  opacity: .34;
+  transform: scale(.97);
+  transition: opacity .25s ease, transform .25s ease, font-size .25s ease;
+  cursor: pointer;
+  text-wrap: balance;
+}
+
+.as-k-frase.as-k-previa,
+.as-k-frase.as-k-siguiente { opacity: .62; }
+
+.as-k-frase.as-k-entrante {
+  opacity: .85;
+  color: var(--as-k-texto-activo);
+}
+
+.as-k-frase.as-k-activa {
+  font-size: var(--as-k-frase-activa);
+  opacity: 1;
+  transform: scale(1);
+  color: var(--as-k-texto-activo);
+}
+
+.as-k-frase.as-k-cantada { color: var(--as-k-cantada); opacity: .3; }
+
+/* Las dos capas del barrido progresivo. La de relleno se recorta por la
+ * derecha; animar su anchura produce el avance continuo de izquierda a
+ * derecha. `will-change` mantiene la capa en el compositor. */
+.as-k-texto { position: relative; display: inline-block; }
+
+.as-k-base { color: inherit; }
+
+.as-k-relleno {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--as-k-resalte);
+  pointer-events: none;
+  will-change: width;
+}
+
+/* En la frase activa el relleno sigue al reloj sin transicion: cualquier
+ * suavizado aqui introduce retraso respecto al audio, que es justo lo que no
+ * puede pasar en un karaoke. */
+.as-k-activa .as-k-relleno { transition: none; }
+.as-k-cantada .as-k-relleno { color: var(--as-k-cantada); }
+
+.as-k-acordes {
+  font-size: .46em;
+  font-weight: 700;
+  letter-spacing: .09em;
+  color: var(--as-k-acorde);
+  margin-bottom: .22em;
+  opacity: .8;
+}
+
+.as-k-cuenta {
+  position: sticky;
+  bottom: 0;
+  font-size: 1.6rem;
+  letter-spacing: .3em;
+  color: var(--as-k-resalte);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+.as-k-cuenta.as-k-cuenta-visible { opacity: .9; }
+
+/* ------------------------------------------------- barra de progreso */
+
+.as-k-progreso {
+  position: relative;
+  height: var(--as-k-tactil);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.as-k-progreso::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--as-k-pista-fondo);
+}
+
+.as-k-progreso-barra {
+  position: absolute;
+  left: 0;
+  height: 6px;
+  width: 0;
+  border-radius: 3px;
+  background: var(--as-k-barra);
+  pointer-events: none;
+}
+
+.as-k-progreso-barra::after {
+  content: '';
+  position: absolute;
+  right: -7px; top: 50%;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--as-k-barra);
+  transform: translateY(-50%);
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, .35);
+}
+
+.as-k-progreso-marcas { position: absolute; left: 0; right: 0; height: 6px; }
+
+.as-k-progreso-marca {
+  position: absolute;
+  top: 1px;
+  width: 2px; height: 4px;
+  background: rgba(255, 255, 255, .45);
+  transform: translateX(-1px);
+}
+
+.as-k-progreso:focus-visible { outline: 3px solid var(--as-k-resalte); outline-offset: 4px; }
+
+/* ------------------------------------------------------- adaptaciones */
+
+/* Televisor y pantallas grandes: la letra tiene que leerse a varios metros. */
+@media (min-width: 1400px) {
+  .as-karaoke {
+    --as-k-frase: clamp(2rem, 2.4vw, 3rem);
+    --as-k-frase-activa: clamp(2.8rem, 3.6vw, 4.6rem);
+  }
+}
+
+/* Movil apaisado: poca altura, conviene comprimir el interlineado. */
+@media (max-height: 460px) and (orientation: landscape) {
+  .as-karaoke { --as-k-interlinea: 1.15; }
+  .as-k-pista { padding-top: 38%; gap: .3em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as-k-frase { transition: none; }
+}
+
+/* Modo claro, para proyectos que lo usen sobre fondo blanco. */
+@media (prefers-color-scheme: light) {
+  .as-karaoke:not([data-tema="oscuro"]) {
+    --as-k-fondo:        #fbf9f4;
+    --as-k-texto:        #8a8578;
+    --as-k-texto-activo: #221f18;
+    --as-k-resalte:      #b4521a;
+    --as-k-cantada:      #bdb7a7;
+    --as-k-acorde:       #2f6f8f;
+    --as-k-barra:        #b4521a;
+    --as-k-pista-fondo:  rgba(0, 0, 0, .13);
+  }
+}
