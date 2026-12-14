@@ -64,3 +64,26 @@ docker compose up --build
 - Contraseñas y claves **solo** en variables de entorno de Coolify.
 - El `engine` se conecta a `icecast` por la **red interna** de compose (no expone la
   clave de fuente a Internet). Al público solo se le sirve el stream y la web, por TLS.
+
+---
+
+## Karaoke Engine en el Preview del Mezclador PRO
+
+Desde `deploy/pro/Dockerfile`, la imagen incluye también el motor de karaoke y el
+catálogo musical:
+
+| Ruta | Qué es |
+|---|---|
+| `/karaoke/app/` | Reproductor de referencia |
+| `/karaoke/integracion/ejemplo-novena.html` | Ejemplo del componente `<audit-karaoke>` |
+| `/catalogo/catalogo.json` | Catálogo musical |
+
+`deploy/pro/server.js` sirve el audio **por rangos HTTP (206)**. No es un detalle:
+sin ello `<audio>` no puede saltar a un punto hasta haber descargado el archivo
+entero, y en una red lenta «frase siguiente» deja de funcionar. Lo comprueba
+`deploy/pro/karaoke_deploy_test.mjs`, que levanta este mismo servidor con el árbol
+que arma el Dockerfile y abre el reproductor en Chromium real.
+
+El WAV maestro va en la imagen para que lo que anuncia `catalogo.json` exista de
+verdad, pero el reproductor pide el MP3, así que solo se descarga si alguien lo
+busca a propósito.

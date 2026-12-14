@@ -137,6 +137,8 @@ jobs:
         run: node karaoke/tests/karaoke_e2e.mjs
       - name: Componente <audit-karaoke> integrado en una pagina ajena (Shadow DOM, eventos, API)
         run: node karaoke/tests/componente_e2e.mjs
+      - name: Configuracion de despliegue — el servidor de deploy/pro sirve el karaoke (MIME, rangos 206, COOP/COEP)
+        run: node deploy/pro/karaoke_deploy_test.mjs
 
   studio:
     name: Music Studio (sintesis, mezcla y produccion del piloto)
