@@ -1,0 +1,394 @@
+{
+  "titulo": "Ya viene el Niñito (ambientación Audit Sound)",
+  "tonalidad": "Re mayor",
+  "compas": [
+    6,
+    8
+  ],
+  "progresion": [
+    {
+      "compas": 1,
+      "beat": 0.0,
+      "segundo": 0.0,
+      "acorde": "Re"
+    },
+    {
+      "compas": 1,
+      "beat": 1.5,
+      "segundo": 0.789,
+      "acorde": "Re"
+    },
+    {
+      "compas": 2,
+      "beat": 0.0,
+      "segundo": 1.579,
+      "acorde": "La7"
+    },
+    {
+      "compas": 2,
+      "beat": 1.5,
+      "segundo": 2.368,
+      "acorde": "Sol"
+    },
+    {
+      "compas": 3,
+      "beat": 0.0,
+      "segundo": 3.158,
+      "acorde": "Re"
+    },
+    {
+      "compas": 3,
+      "beat": 1.5,
+      "segundo": 3.947,
+      "acorde": "Re"
+    },
+    {
+      "compas": 4,
+      "beat": 0.0,
+      "segundo": 4.737,
+      "acorde": "La7"
+    },
+    {
+      "compas": 4,
+      "beat": 1.5,
+      "segundo": 5.526,
+      "acorde": "La7"
+    },
+    {
+      "compas": 5,
+      "beat": 0.0,
+      "segundo": 6.316,
+      "acorde": "Re"
+    },
+    {
+      "compas": 5,
+      "beat": 1.5,
+      "segundo": 7.105,
+      "acorde": "Sim"
+    },
+    {
+      "compas": 6,
+      "beat": 0.0,
+      "segundo": 7.895,
+      "acorde": "Mim"
+    },
+    {
+      "compas": 6,
+      "beat": 1.5,
+      "segundo": 8.684,
+      "acorde": "La7"
+    },
+    {
+      "compas": 7,
+      "beat": 0.0,
+      "segundo": 9.474,
+      "acorde": "Sol"
+    },
+    {
+      "compas": 7,
+      "beat": 1.5,
+      "segundo": 10.263,
+      "acorde": "Re"
+    },
+    {
+      "compas": 8,
+      "beat": 0.0,
+      "segundo": 11.053,
+      "acorde": "Mim"
+    },
+    {
+      "compas": 8,
+      "beat": 1.5,
+      "segundo": 11.842,
+      "acorde": "La7"
+    },
+    {
+      "compas": 9,
+      "beat": 0.0,
+      "segundo": 12.632,
+      "acorde": "Re"
+    },
+    {
+      "compas": 9,
+      "beat": 1.5,
+      "segundo": 13.421,
+      "acorde": "Sim"
+    },
+    {
+      "compas": 10,
+      "beat": 0.0,
+      "segundo": 14.211,
+      "acorde": "La7"
+    },
+    {
+      "compas": 10,
+      "beat": 1.5,
+      "segundo": 15.0,
+      "acorde": "Re"
+    },
+    {
+      "compas": 11,
+      "beat": 0.0,
+      "segundo": 15.789,
+      "acorde": "Sol"
+    },
+    {
+      "compas": 11,
+      "beat": 1.5,
+      "segundo": 16.579,
+      "acorde": "Re"
+    },
+    {
+      "compas": 12,
+      "beat": 0.0,
+      "segundo": 17.368,
+      "acorde": "Sim"
+    },
+    {
+      "compas": 12,
+      "beat": 1.5,
+      "segundo": 18.158,
+      "acorde": "La7"
+    },
+    {
+      "compas": 13,
+      "beat": 0.0,
+      "segundo": 18.947,
+      "acorde": "Sol"
+    },
+    {
+      "compas": 13,
+      "beat": 1.5,
+      "segundo": 19.737,
+      "acorde": "La7"
+    },
+    {
+      "compas": 14,
+      "beat": 0.0,
+      "segundo": 20.526,
+      "acorde": "Re"
+    },
+    {
+      "compas": 14,
+      "beat": 1.5,
+      "segundo": 21.316,
+      "acorde": "Re"
+    },
+    {
+      "compas": 15,
+      "beat": 0.0,
+      "segundo": 22.105,
+      "acorde": "Sim"
+    },
+    {
+      "compas": 15,
+      "beat": 1.5,
+      "segundo": 22.895,
+      "acorde": "Mim"
+    },
+    {
+      "compas": 16,
+      "beat": 0.0,
+      "segundo": 23.684,
+      "acorde": "La7"
+    },
+    {
+      "compas": 16,
+      "beat": 1.5,
+      "segundo": 24.474,
+      "acorde": "La7"
+    },
+    {
+      "compas": 17,
+      "beat": 0.0,
+      "segundo": 25.263,
+      "acorde": "Sol"
+    },
+    {
+      "compas": 17,
+      "beat": 1.5,
+      "segundo": 26.053,
+      "acorde": "Re"
+    },
+    {
+      "compas": 18,
+      "beat": 0.0,
+      "segundo": 26.842,
+      "acorde": "La7"
+    },
+    {
+      "compas": 18,
+      "beat": 1.5,
+      "segundo": 27.632,
+      "acorde": "Re"
+    },
+    {
+      "compas": 19,
+      "beat": 0.0,
+      "segundo": 28.421,
+      "acorde": "Re"
+    },
+    {
+      "compas": 19,
+      "beat": 1.5,
+      "segundo": 29.211,
+      "acorde": "Re"
+    },
+    {
+      "compas": 20,
+      "beat": 0.0,
+      "segundo": 30.0,
+      "acorde": "La7"
+    },
+    {
+      "compas": 20,
+      "beat": 1.5,
+      "segundo": 30.789,
+      "acorde": "La7"
+    },
+    {
+      "compas": 21,
+      "beat": 0.0,
+      "segundo": 31.579,
+      "acorde": "Re"
+    },
+    {
+      "compas": 21,
+      "beat": 1.5,
+      "segundo": 32.368,
+      "acorde": "Sim"
+    },
+    {
+      "compas": 22,
+      "beat": 0.0,
+      "segundo": 33.158,
+      "acorde": "Mim"
+    },
+    {
+      "compas": 22,
+      "beat": 1.5,
+      "segundo": 33.947,
+      "acorde": "La7"
+    },
+    {
+      "compas": 23,
+      "beat": 0.0,
+      "segundo": 34.737,
+      "acorde": "Sol"
+    },
+    {
+      "compas": 23,
+      "beat": 1.5,
+      "segundo": 35.526,
+      "acorde": "Re"
+    },
+    {
+      "compas": 24,
+      "beat": 0.0,
+      "segundo": 36.316,
+      "acorde": "Sim"
+    },
+    {
+      "compas": 24,
+      "beat": 1.5,
+      "segundo": 37.105,
+      "acorde": "La7"
+    },
+    {
+      "compas": 25,
+      "beat": 0.0,
+      "segundo": 37.895,
+      "acorde": "Sol"
+    },
+    {
+      "compas": 25,
+      "beat": 1.5,
+      "segundo": 38.684,
+      "acorde": "La7"
+    },
+    {
+      "compas": 26,
+      "beat": 0.0,
+      "segundo": 39.474,
+      "acorde": "Re"
+    },
+    {
+      "compas": 26,
+      "beat": 1.5,
+      "segundo": 40.263,
+      "acorde": "Re"
+    },
+    {
+      "compas": 27,
+      "beat": 0.0,
+      "segundo": 41.053,
+      "acorde": "Sim"
+    },
+    {
+      "compas": 27,
+      "beat": 1.5,
+      "segundo": 41.842,
+      "acorde": "Mim"
+    },
+    {
+      "compas": 28,
+      "beat": 0.0,
+      "segundo": 42.632,
+      "acorde": "La7"
+    },
+    {
+      "compas": 28,
+      "beat": 1.5,
+      "segundo": 43.421,
+      "acorde": "La7"
+    },
+    {
+      "compas": 29,
+      "beat": 0.0,
+      "segundo": 44.211,
+      "acorde": "Sol"
+    },
+    {
+      "compas": 29,
+      "beat": 1.5,
+      "segundo": 45.0,
+      "acorde": "Re"
+    },
+    {
+      "compas": 30,
+      "beat": 0.0,
+      "segundo": 45.789,
+      "acorde": "La7"
+    },
+    {
+      "compas": 30,
+      "beat": 1.5,
+      "segundo": 46.579,
+      "acorde": "Re"
+    },
+    {
+      "compas": 31,
+      "beat": 0.0,
+      "segundo": 47.368,
+      "acorde": "Sol"
+    },
+    {
+      "compas": 31,
+      "beat": 1.5,
+      "segundo": 48.158,
+      "acorde": "Re"
+    },
+    {
+      "compas": 32,
+      "beat": 0.0,
+      "segundo": 48.947,
+      "acorde": "La7"
+    },
+    {
+      "compas": 32,
+      "beat": 1.5,
+      "segundo": 49.737,
+      "acorde": "Re"
+    }
+  ]
+}

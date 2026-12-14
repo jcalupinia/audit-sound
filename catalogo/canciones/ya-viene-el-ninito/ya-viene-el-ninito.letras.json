@@ -1,0 +1,482 @@
+{
+  "meta": {
+    "title": "Ya viene el Niñito (ambientación Audit Sound)",
+    "tempoBpm": 114.0,
+    "key": "Re mayor",
+    "generatedBy": "Audit Sound Music Studio",
+    "syncMethod": "derivado-de-partitura",
+    "artist": "Audit Sound Music Studio"
+  },
+  "lines": [
+    {
+      "start": 2.895,
+      "end": 5.263,
+      "text": "Ya viene el Niñito",
+      "words": [
+        {
+          "start": 2.895,
+          "end": 3.158,
+          "text": "Ya"
+        },
+        {
+          "start": 3.158,
+          "end": 3.947,
+          "text": "vieneel"
+        },
+        {
+          "start": 3.947,
+          "end": 5.263,
+          "text": "Niñito"
+        }
+      ],
+      "section": "intro",
+      "chords": [
+        {
+          "t": 3.158,
+          "acorde": "Re"
+        },
+        {
+          "t": 3.947,
+          "acorde": "Re"
+        },
+        {
+          "t": 4.737,
+          "acorde": "La7"
+        }
+      ]
+    },
+    {
+      "start": 6.053,
+      "end": 8.421,
+      "text": "jugando entre flores",
+      "words": [
+        {
+          "start": 6.053,
+          "end": 6.842,
+          "text": "jugando"
+        },
+        {
+          "start": 6.842,
+          "end": 7.105,
+          "text": "en"
+        },
+        {
+          "start": 7.105,
+          "end": 7.368,
+          "text": "tre"
+        },
+        {
+          "start": 7.368,
+          "end": 8.421,
+          "text": "flores"
+        }
+      ],
+      "section": "estrofa-1",
+      "chords": [
+        {
+          "t": 6.316,
+          "acorde": "Re"
+        },
+        {
+          "t": 7.105,
+          "acorde": "Sim"
+        },
+        {
+          "t": 7.895,
+          "acorde": "Mim"
+        }
+      ]
+    },
+    {
+      "start": 9.211,
+      "end": 10.789,
+      "text": "y los pajarillos",
+      "words": [
+        {
+          "start": 9.211,
+          "end": 9.474,
+          "text": "y"
+        },
+        {
+          "start": 9.474,
+          "end": 9.737,
+          "text": "los"
+        },
+        {
+          "start": 9.737,
+          "end": 10.789,
+          "text": "pajarillos"
+        }
+      ],
+      "section": "estrofa-1",
+      "chords": [
+        {
+          "t": 9.474,
+          "acorde": "Sol"
+        },
+        {
+          "t": 10.263,
+          "acorde": "Re"
+        }
+      ]
+    },
+    {
+      "start": 12.368,
+      "end": 13.947,
+      "text": "le cantan amores",
+      "words": [
+        {
+          "start": 12.368,
+          "end": 12.632,
+          "text": "le"
+        },
+        {
+          "start": 12.632,
+          "end": 13.947,
+          "text": "cantanamores"
+        }
+      ],
+      "section": "estrofa-1",
+      "chords": [
+        {
+          "t": 12.632,
+          "acorde": "Re"
+        },
+        {
+          "t": 13.421,
+          "acorde": "Sim"
+        }
+      ]
+    },
+    {
+      "start": 15.526,
+      "end": 17.895,
+      "text": "Duerme, Niño lindo",
+      "words": [
+        {
+          "start": 15.526,
+          "end": 17.895,
+          "text": "DuermeNiñolindo"
+        }
+      ],
+      "section": "estrofa-1",
+      "chords": [
+        {
+          "t": 15.789,
+          "acorde": "Sol"
+        },
+        {
+          "t": 16.579,
+          "acorde": "Re"
+        },
+        {
+          "t": 17.368,
+          "acorde": "Sim"
+        }
+      ]
+    },
+    {
+      "start": 18.684,
+      "end": 21.053,
+      "text": "que la noche es clara",
+      "words": [
+        {
+          "start": 18.684,
+          "end": 18.947,
+          "text": "que"
+        },
+        {
+          "start": 18.947,
+          "end": 19.211,
+          "text": "la"
+        },
+        {
+          "start": 19.211,
+          "end": 21.053,
+          "text": "nocheesclara"
+        }
+      ],
+      "section": "estribillo",
+      "chords": [
+        {
+          "t": 18.947,
+          "acorde": "Sol"
+        },
+        {
+          "t": 19.737,
+          "acorde": "La7"
+        },
+        {
+          "t": 20.526,
+          "acorde": "Re"
+        }
+      ]
+    },
+    {
+      "start": 21.842,
+      "end": 23.421,
+      "text": "y en Loja los campos",
+      "words": [
+        {
+          "start": 21.842,
+          "end": 22.105,
+          "text": "y en"
+        },
+        {
+          "start": 22.105,
+          "end": 22.895,
+          "text": "Lojalos"
+        },
+        {
+          "start": 22.895,
+          "end": 23.421,
+          "text": "campos"
+        }
+      ],
+      "section": "estribillo",
+      "chords": [
+        {
+          "t": 22.105,
+          "acorde": "Sim"
+        },
+        {
+          "t": 22.895,
+          "acorde": "Mim"
+        }
+      ]
+    },
+    {
+      "start": 25.0,
+      "end": 26.842,
+      "text": "te cantan el alba",
+      "words": [
+        {
+          "start": 25.0,
+          "end": 25.263,
+          "text": "te"
+        },
+        {
+          "start": 25.263,
+          "end": 26.053,
+          "text": "cantanel"
+        },
+        {
+          "start": 26.053,
+          "end": 26.842,
+          "text": "alba"
+        }
+      ],
+      "section": "estribillo",
+      "chords": [
+        {
+          "t": 25.263,
+          "acorde": "Sol"
+        },
+        {
+          "t": 26.053,
+          "acorde": "Re"
+        }
+      ]
+    },
+    {
+      "start": 28.158,
+      "end": 29.737,
+      "text": "Pastores y reyes",
+      "words": [
+        {
+          "start": 28.158,
+          "end": 29.211,
+          "text": "Pastoresy"
+        },
+        {
+          "start": 29.211,
+          "end": 29.737,
+          "text": "reyes"
+        }
+      ],
+      "section": "estribillo",
+      "chords": [
+        {
+          "t": 28.421,
+          "acorde": "Re"
+        },
+        {
+          "t": 29.211,
+          "acorde": "Re"
+        }
+      ]
+    },
+    {
+      "start": 31.316,
+      "end": 33.684,
+      "text": "le traen sus amores",
+      "words": [
+        {
+          "start": 31.316,
+          "end": 31.579,
+          "text": "le"
+        },
+        {
+          "start": 31.579,
+          "end": 32.105,
+          "text": "traen"
+        },
+        {
+          "start": 32.105,
+          "end": 32.368,
+          "text": "sus"
+        },
+        {
+          "start": 32.368,
+          "end": 33.684,
+          "text": "amores"
+        }
+      ],
+      "section": "estrofa-2",
+      "chords": [
+        {
+          "t": 31.579,
+          "acorde": "Re"
+        },
+        {
+          "t": 32.368,
+          "acorde": "Sim"
+        },
+        {
+          "t": 33.158,
+          "acorde": "Mim"
+        }
+      ]
+    },
+    {
+      "start": 34.474,
+      "end": 36.842,
+      "text": "Duerme, Niño lindo",
+      "words": [
+        {
+          "start": 34.474,
+          "end": 36.842,
+          "text": "DuermeNiñolindo"
+        }
+      ],
+      "section": "estrofa-2",
+      "chords": [
+        {
+          "t": 34.737,
+          "acorde": "Sol"
+        },
+        {
+          "t": 35.526,
+          "acorde": "Re"
+        },
+        {
+          "t": 36.316,
+          "acorde": "Sim"
+        }
+      ]
+    },
+    {
+      "start": 37.632,
+      "end": 40.0,
+      "text": "que la noche es clara",
+      "words": [
+        {
+          "start": 37.632,
+          "end": 37.895,
+          "text": "que"
+        },
+        {
+          "start": 37.895,
+          "end": 38.158,
+          "text": "la"
+        },
+        {
+          "start": 38.158,
+          "end": 40.0,
+          "text": "nocheesclara"
+        }
+      ],
+      "section": "estribillo-final",
+      "chords": [
+        {
+          "t": 37.895,
+          "acorde": "Sol"
+        },
+        {
+          "t": 38.684,
+          "acorde": "La7"
+        },
+        {
+          "t": 39.474,
+          "acorde": "Re"
+        }
+      ]
+    },
+    {
+      "start": 40.789,
+      "end": 42.368,
+      "text": "y en Loja los campos",
+      "words": [
+        {
+          "start": 40.789,
+          "end": 41.053,
+          "text": "y en"
+        },
+        {
+          "start": 41.053,
+          "end": 41.842,
+          "text": "Lojalos"
+        },
+        {
+          "start": 41.842,
+          "end": 42.368,
+          "text": "campos"
+        }
+      ],
+      "section": "estribillo-final",
+      "chords": [
+        {
+          "t": 41.053,
+          "acorde": "Sim"
+        },
+        {
+          "t": 41.842,
+          "acorde": "Mim"
+        }
+      ]
+    },
+    {
+      "start": 43.947,
+      "end": 45.789,
+      "text": "te cantan el alba",
+      "words": [
+        {
+          "start": 43.947,
+          "end": 44.211,
+          "text": "te"
+        },
+        {
+          "start": 44.211,
+          "end": 45.0,
+          "text": "cantanel"
+        },
+        {
+          "start": 45.0,
+          "end": 45.789,
+          "text": "alba"
+        }
+      ],
+      "section": "estribillo-final",
+      "chords": [
+        {
+          "t": 44.211,
+          "acorde": "Sol"
+        },
+        {
+          "t": 45.0,
+          "acorde": "Re"
+        }
+      ]
+    }
+  ]
+}

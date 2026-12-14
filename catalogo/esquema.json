@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://audit-sound/catalogo/esquema.json",
+  "title": "Contrato de datos de una canción de Audit Sound",
+  "description": "Define qué debe declarar una canción para que el Karaoke Engine la acepte. Lo valida karaoke/engine/catalog.js (validarCancion), que es la referencia ejecutable: este esquema lo documenta, no lo sustituye. El motor rechaza reproducir cualquier pista cuyo estado de derechos no esté resuelto.",
+  "type": "object",
+  "required": ["version", "canciones"],
+  "properties": {
+    "version": { "const": 1 },
+    "nombre": { "type": "string" },
+    "nota": { "type": "string" },
+    "canciones": { "type": "array", "items": { "$ref": "#/$defs/cancion" } }
+  },
+  "$defs": {
+    "cancion": {
+      "type": "object",
+      "required": ["id", "titulo", "audio", "derechos"],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Identificador único dentro del catálogo. Minúsculas, cifras y guiones. También es el nombre de la carpeta en canciones/."
+        },
+        "titulo":      { "type": "string", "minLength": 1 },
+        "compositor":  { "type": "string", "description": "Quien compuso la música. Obligatorio de hecho: sin él no se puede juzgar el estado de derechos." },
+        "letrista":    { "type": "string" },
+        "interprete":  { "type": "string" },
+        "arreglista":  { "type": "string" },
+        "genero":      { "type": "string", "description": "villancico, bolero, pasillo, pop, himno… El motor no asume ningún género." },
+        "coleccion":   { "type": "string", "description": "Agrupación a la que pertenece. Una app cliente suele filtrar por aquí." },
+
+        "audio": {
+          "type": "object",
+          "description": "Al menos una ruta de audio. Relativa a la raíz del catálogo (el motor la resuelve con baseUrl).",
+          "minProperties": 1,
+          "properties": {
+            "mp3":  { "$ref": "#/$defs/ruta", "description": "Recomendado para la web: carga progresiva y saltos por rango HTTP." },
+            "wav":  { "$ref": "#/$defs/ruta", "description": "Maestro sin pérdida." },
+            "ogg":  { "$ref": "#/$defs/ruta" },
+            "m4a":  { "$ref": "#/$defs/ruta" }
+          },
+          "anyOf": [
+            { "required": ["mp3"] }, { "required": ["wav"] },
+            { "required": ["ogg"] }, { "required": ["m4a"] }
+          ]
+        },
+
+        "letras": {
+          "type": "object",
+          "description": "Letra sincronizada. Opcional: sin ella la pista se reproduce, pero no hay karaoke. Los tres formatos son equivalentes; el motor los convierte entre sí.",
+          "properties": {
+            "json": { "$ref": "#/$defs/ruta", "description": "Formato nativo: incluye tiempos por palabra." },
+            "lrc":  { "$ref": "#/$defs/ruta", "description": "LRC, con tiempos por palabra si es LRC mejorado." },
+            "vtt":  { "$ref": "#/$defs/ruta", "description": "WebVTT." },
+            "texto":{ "type": "string", "description": "Letra en bruto, sin sincronizar. Sólo informativa." }
+          }
+        },
+
+        "acordes": {
+          "type": "object",
+          "description": "Cifrado para quien acompaña. Opcional (§4.13 del encargo).",
+          "properties": {
+            "cifrado": { "$ref": "#/$defs/ruta", "description": "JSON: [{t, cifrado, notas}] en segundos." },
+            "tono":    { "type": "string", "description": "Tono en que está escrito el cifrado. Si el usuario transpone, la interfaz debe advertirlo." }
+          }
+        },
+
+        "partitura": {
+          "type": "object",
+          "description": "Partitura, cuando exista y sea legalmente publicable.",
+          "properties": {
+            "fuente":    { "type": ["string", "null"], "description": "Origen editable (p. ej. el generador del estudio)." },
+            "musicxml":  { "type": ["string", "null"] },
+            "midi":      { "type": ["string", "null"] },
+            "pdf":       { "type": ["string", "null"] }
+          }
+        },
+
+        "tonalidad":        { "type": "string", "description": "Tonalidad sonante de la grabación, p. ej. «Re mayor»." },
+        "tempoBpm":         { "type": "number", "exclusiveMinimum": 0, "description": "Negras por minuto." },
+        "duracionSegundos": { "type": "number", "exclusiveMinimum": 0, "description": "Duración real del archivo. El motor la usa antes de que el audio cargue." },
+        "instrumentacion":  { "type": "array", "items": { "type": "string" } },
+
+        "derechos": {
+          "type": "object",
+          "description": "OBLIGATORIO. Es una barrera, no una nota: el motor lanza un error al cargar una canción cuyo estado no sea reproducible.",
+          "required": ["estado"],
+          "properties": {
+            "estado": {
+              "enum": ["dominio-publico", "original-propio", "licencia-abierta", "autorizado", "pendiente", "protegido"],
+              "description": "Reproducibles: dominio-publico, original-propio, licencia-abierta, autorizado. Bloqueados: pendiente (sin verificar) y protegido (de terceros sin permiso)."
+            },
+            "licencia":      { "type": "string", "description": "Obligatoria si el estado es licencia-abierta; entonces la atribución debe mostrarse al usuario." },
+            "atribucion":    { "type": "string" },
+            "fuenteMelodia": { "type": "string", "description": "De dónde viene la melodía. Si es original, decirlo expresamente." },
+            "fuenteLetra":   { "type": "string" },
+            "autorizacion":  { "type": "string", "description": "Obligatoria si el estado es autorizado: quién autorizó, cuándo y con qué alcance." },
+            "notas":         { "type": "string" },
+            "verificadoEl":  { "type": "string", "format": "date" },
+            "verificadoPor": { "type": "string" }
+          }
+        },
+
+        "produccion": {
+          "type": "object",
+          "description": "Cómo se obtuvo el material. Permite rehacerlo y auditarlo.",
+          "properties": {
+            "motor":       { "type": "string" },
+            "version":     { "type": "string" },
+            "generadoEl":  { "type": "string", "format": "date" },
+            "determinista":{ "type": "boolean", "description": "true si volver a ejecutar «reproducir» da el mismo archivo." },
+            "reproducir":  { "type": "string", "description": "Orden exacta que regenera la pista." }
+          }
+        }
+      }
+    },
+    "ruta": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Ruta relativa a la raíz del catálogo, o URL absoluta."
+    }
+  }
+}
