@@ -9,6 +9,11 @@ Es independiente del motor de karaoke. Se comunican sólo a través del catálog
 
 ---
 
+> **Consola de grabación con equipo físico:** el diseño de una consola tipo
+> Pro Tools —instrumentos, micrófonos e interfaz de audio reales— está en
+> [`DISENO_CONSOLA_ESTUDIO.md`](DISENO_CONSOLA_ESTUDIO.md). Es un programa
+> nativo aparte, todavía sin construir; este módulo no graba audio de entrada.
+
 ## 1 · Qué hace y qué no
 
 | § del encargo | Función | Estado |
