@@ -197,6 +197,40 @@ def test_el_plan_no_repite_la_pista_que_el_motor_ya_preparo(settings, clock, tmp
     assert elegida not in [i["title"] for i in con["items"]]
 
 
+def test_el_plan_no_repite_la_pista_que_entra_durante_la_transicion(settings, clock, tmp_path):
+    """Prueba del set de salsa 2026-12-20: en plena transición los dos decks suenan; la pista que entraba no
+    contaba como «preparada» y el plan la volvía a poner en la cola (Danna Ruiz sonó dos veces seguidas)."""
+    import dataclasses
+
+    from fastapi.testclient import TestClient
+
+    from app.adapters.engine_fake import FakeEngine
+    from app.main import create_app
+
+    def primer_plan(entrando: str | None):
+        cfg = dataclasses.replace(settings, db_path=str(tmp_path / f"fading_{bool(entrando)}.db"))
+        class EnTransicion(FakeEngine):
+            def status(self):
+                snap = super().status()
+                if entrando:
+                    on = next(d for d in snap.decks if d.playing)
+                    other = next(d for d in snap.decks if d.deck != on.deck)
+                    # Fundido a la mitad: los dos decks suenan; «al aire» sigue siendo la saliente.
+                    other.loaded, other.playing, other.title, other.track_id = True, True, entrando, None
+                    snap.xfader = 0.0 if on.deck == 0 else 1.0
+                return snap
+
+        with TestClient(create_app(cfg, engine=EnTransicion(), clock=clock)) as c:
+            sid = new_session(c, mode="AUTOMATICO")["id"]
+            clock.advance(60)
+            c.app.state.manager.tick(sid)
+            return c.get(f"{BASE}/sessions/{sid}/plans/current", headers=H("op1")).json()
+
+    elegida = primer_plan(None)["items"][0]["title"]
+    con = primer_plan(elegida)
+    assert elegida not in [i["title"] for i in con["items"]]
+
+
 def test_mensaje_de_la_orden_dice_que_hizo_y_con_que_pistas(client):
     """Prueba en vivo 2026-11-09: «Hecho: la acción ejecutada…» no decía qué hizo ni con qué pistas, y el
     historial de la consola quedaba vacío. Ahora el mensaje lo dice y los comandos llevan su propuesta."""

@@ -618,6 +618,22 @@ class SessionManager:
         cued_t = next((t for t in catalog if cued and t.title == cued.title), None)
         history = (self._history_ids(sid) + ([current.id] if current else [])
                    + ([cued_t.id] if cued_t and cued_t is not current else []))
+        # Prueba del set de salsa (2026-12-20): en plena transición los dos decks suenan (ninguno está
+        # «preparado») y justo después de una transición el deck libre aún está cargando. En esos
+        # segundos el plan volvía a poner en la cola la pista que estaba entrando y sonaba dos veces
+        # seguidas. Cuentan como recientes TODAS las pistas cargadas en los decks y las del plan
+        # anterior que el motor ya sacó de la cola (están sonando o preparadas).
+        if snap.reachable:
+            prev = self.store.current_plan(sid)
+            if prev is not None and prev["status"] == "ACTIVE":
+                ids = [i["track_id"] for i in prev["items_json"]]
+                history += ids[: max(0, len(ids) - len(snap.queue))]   # lo que falta sigue en la cola
+            by_title = {t.title: t.id for t in catalog}
+            history += [tid for d in snap.decks if d.loaded
+                        for tid in [d.track_id if d.track_id is not None else by_title.get(d.title)] if tid is not None]
+        # Sin duplicados (se conserva la aparición más reciente): la ventana de «no repetir» cuenta pistas
+        # distintas, no apariciones.
+        history = list(reversed(list(dict.fromkeys(reversed(history)))))
         policy = self._policy(row)
         items, warnings = build_plan(catalog, current=current, segments=constraints.get("segments") or None,
                                      genre=constraints.get("genre"), count=int(constraints.get("count", 8)),
