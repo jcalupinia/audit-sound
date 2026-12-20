@@ -120,7 +120,7 @@ static int nextChained(void* user, char* out, int cap) {
   ControlApi a = c->api.load();
   if (a && control_api_next_queued(a, out, cap)) {
     if (c->sel) c->sel->notePlayed(out);  // el Selector no la repite justo después
-    return 1;
+    return 2;  // de la cola del agente: AutoMix no la reemplaza en automix_requeue()
   }
   return Selector::nextTrackCb(c->sel, out, cap);
 }

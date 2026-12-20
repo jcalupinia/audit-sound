@@ -14,6 +14,8 @@ typedef void* AutoMix;
 
 // Proveedor de la siguiente pista: rellena path_out (hasta cap bytes) y devuelve 1
 // si entregó una pista, 0 si no hay. Lo provee el selector (carpeta, Subsonic, …).
+// Devolver 2 indica que la pista viene de la cola del agente (una orden explícita): AutoMix la
+// respeta en automix_requeue(); con 1 es una elección automática que una cola nueva puede reemplazar.
 typedef int (*AutoMixNextTrackFn)(void* user, char* path_out, int cap);
 
 AutoMix automix_create(DjEngine engine);
@@ -25,6 +27,10 @@ void automix_set_mode(AutoMix am, int mode);  // 0 = skip-silence, 1 = pista com
 
 int automix_enable(AutoMix am, int on);  // arranca/para el hilo (servidor/Android). 1 = ok
 void automix_skip(AutoMix am);           // fuerza la transición ya
+// La cola del agente cambió: si la pista ya preparada en el otro deck la eligió el selector
+// automático (no la cola), se descarta y se carga la siguiente de la cola nueva. No toca la
+// pista que suena ni una transición en curso. Seguro desde cualquier hilo (lo aplica tick()).
+void automix_requeue(AutoMix am);
 int automix_state(AutoMix am);           // 0 disabled, 1 idle, 2 fading
 
 // Ruta sin hilo (navegador/WASM): begin() prepara la sesión (adopta el deck que ya
@@ -39,6 +45,7 @@ int automix_current_path(AutoMix am, char* out, int cap);  // ruta de la pista q
 double automix_get_transition_time(AutoMix am);
 int automix_get_mode(AutoMix am);
 int automix_from_deck(AutoMix am);  // índice del deck que suena (0/1)
+int automix_deck_path(AutoMix am, int deck, char* out, int cap);  // ruta cargada por AutoMix en ese deck
 
 #ifdef __cplusplus
 }

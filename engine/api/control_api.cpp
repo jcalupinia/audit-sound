@@ -283,6 +283,12 @@ std::string deckJson(Api* api, int d) {
     char p[4096];
     p[0] = 0;
     if (automix_current_path(api->automix, p, (int)sizeof(p))) title = basenameNoExt(p);
+  } else if (!api->manual && dj_loaded(e, d)) {
+    // Deck preparado por AutoMix para la próxima transición: sin su título, el agente no sabía
+    // cuál era «la siguiente» y la volvía a poner en la cola (sonaba dos veces seguidas).
+    char p[4096];
+    p[0] = 0;
+    if (automix_deck_path(api->automix, d, p, (int)sizeof(p))) title = basenameNoExt(p);
   }
   char buf[640];
   std::snprintf(buf, sizeof(buf),
@@ -627,6 +633,9 @@ MHD_Result handler(void* cls, struct MHD_Connection* c, const char* url, const c
       if (!std::strcmp(action, "queue_set")) {
         if (ids.size() > AGENT_QUEUE_MAX) return reply(c, 400, "{\"error\":\"too_many_tracks\"}");
         api->agentQueue.assign(ids.begin(), ids.end());
+        // La orden manda: si el otro deck tiene una pista elegida por el selector automático,
+        // AutoMix la cambia por la primera de esta cola antes de la próxima transición.
+        if (!api->manual && api->automix) automix_requeue(api->automix);
       } else if (!std::strcmp(action, "queue_append")) {
         if (api->agentQueue.size() + ids.size() > AGENT_QUEUE_MAX)
           return reply(c, 400, "{\"error\":\"too_many_tracks\"}");

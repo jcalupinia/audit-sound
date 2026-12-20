@@ -32,6 +32,7 @@ struct AutoMixImpl {
   std::atomic<int> state{ST_DISABLED};
   std::atomic<bool> running{false};
   std::atomic<bool> skipReq{false};
+  std::atomic<bool> requeueReq{false};
 #ifndef __EMSCRIPTEN__
   std::thread th;  // solo servidor/Android; en WASM se usa begin()+tick() sin hilo
 #endif
@@ -57,6 +58,7 @@ struct AutoMixImpl {
   bool rampActive = false;
   std::chrono::steady_clock::time_point rampFrom{}, rampLast{};
   bool deckLoaded[2] = {false, false};
+  bool deckFromQueue[2] = {false, false};  // la pista del deck vino de la cola del agente (nextCb == 2)
   std::string deckPath[2];
   std::string currentPath;  // pista que suena (bajo infoMu)
   std::mutex infoMu;        // protege deckPath/currentPath para los getters
@@ -66,7 +68,8 @@ struct AutoMixImpl {
   bool loadInto(int d) {
     char path[4096];
     path[0] = 0;
-    if (!nextCb || !nextCb(nextUser, path, (int)sizeof(path)) || !path[0]) return false;
+    const int got = nextCb ? nextCb(nextUser, path, (int)sizeof(path)) : 0;
+    if (!got || !path[0]) return false;
     if (!dj_load(engine, d, path)) {
       LOGE("automix: no carga %s (%s)", path, dj_last_error());
       return false;
@@ -90,6 +93,7 @@ struct AutoMixImpl {
     deckRate[d] = 1.0f;
     dj_set_rate(engine, d, 1.0f);
     deckLoaded[d] = true;
+    deckFromQueue[d] = (got == 2);
     {
       std::lock_guard<std::mutex> lk(infoMu);
       deckPath[d] = path;
@@ -237,6 +241,19 @@ struct AutoMixImpl {
     }
 
     if (state.load() == ST_IDLE) {
+      // Cola nueva del agente: la pista preparada por el selector automático deja su lugar
+      // (antes sonaba una pista ajena a la orden antes de que empezara la cola). Una pista que
+      // ya venía de la cola se respeta: el agente la cuenta como «la siguiente» al planificar.
+      if (requeueReq.exchange(false)) {
+        const int toDeck = 1 - fromDeck;
+        if (deckLoaded[toDeck] && !deckFromQueue[toDeck] && !dj_playing(engine, toDeck)) {
+          deckLoaded[toDeck] = false;
+          if (loadIntoRetry(toDeck, 32) && deckFromQueue[toDeck]) {
+            LOGI("automix: cola nueva del agente: deck %d ahora tiene la primera de la cola", toDeck);
+          }
+          computeTransition();
+        }
+      }
       stepTempoReturn();
       if (!playing || pos >= fadeBeginSec) {
         const int toDeck = 1 - fromDeck;
@@ -365,6 +382,9 @@ int automix_enable(AutoMix am, int on) {
 }
 
 void automix_skip(AutoMix am) { static_cast<AutoMixImpl*>(am)->skipReq = true; }
+void automix_requeue(AutoMix am) {
+  if (am) static_cast<AutoMixImpl*>(am)->requeueReq = true;
+}
 
 // Ruta sin hilo (WASM): el Worker llama begin() una vez y tick() periódicamente.
 int automix_begin(AutoMix am) {
@@ -407,5 +427,16 @@ double automix_get_transition_time(AutoMix am) {
 int automix_get_mode(AutoMix am) { return static_cast<AutoMixImpl*>(am)->mode.load(); }
 
 int automix_from_deck(AutoMix am) { return static_cast<AutoMixImpl*>(am)->fromDeck; }
+
+int automix_deck_path(AutoMix am, int deck, char* out, int cap) {
+  auto* a = static_cast<AutoMixImpl*>(am);
+  if (!a || cap <= 0) return 0;
+  out[0] = 0;
+  if (deck < 0 || deck > 1) return 0;
+  std::lock_guard<std::mutex> lk(a->infoMu);
+  if (a->deckPath[deck].empty()) return 0;
+  std::snprintf(out, (size_t)cap, "%s", a->deckPath[deck].c_str());
+  return 1;
+}
 
 }  // extern "C"

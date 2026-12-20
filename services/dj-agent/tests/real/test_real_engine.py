@@ -109,6 +109,32 @@ def test_motor_real_metadatos_y_capacidades(engine_proc, ad):
     assert all(t.has_metadata and t.duration and abs(t.duration - TRACK_SECONDS) < 1 for t in tracks)
 
 
+def test_motor_real_cola_nueva_reemplaza_la_precargada_del_selector(engine_proc, ad):
+    """Prueba del set de salsa (2026-12-20): el motor ya tenía preparada una pista elegida por su
+    selector y la orden del agente no la cambiaba (sonaba una bachata antes del set). Además el
+    deck preparado no informaba su título, así que el agente no sabía cuál era «la siguiente» y la
+    volvía a poner en la cola (sonó dos veces seguidas)."""
+    titles = {t.id: t.title for t in ad.tracks()}
+
+    def decks():
+        st = ad.status()
+        on = next((d for d in st.decks if d.playing), None)
+        cued = next((d for d in st.decks if d.loaded and not d.playing), None)
+        return st, on, cued
+
+    # Fuera de una transición (pistas de 40 s, fundido de 4 s): una pista al aire y otra preparada.
+    ready = _wait(lambda: (lambda st, on, cued: on and cued and st.automix_state == 1)(*decks()), timeout=30)
+    assert ready, "el motor no quedó con una pista al aire y otra preparada"
+    st, on, cued = decks()
+    assert cued.title, "el deck preparado por el AutoMix debe informar su título al agente"
+    target = next(i for i, t in titles.items() if t not in (on.title, cued.title))
+    ad.execute("queue_set", {"track_ids": [target]})
+    got = _wait(lambda: (lambda st, o, c: c is not None and c.title == titles[target] and st.queue == [])(*decks()),
+                timeout=10)
+    assert got, "la cola nueva del agente no reemplazó la pista que había elegido el selector"
+    assert decks()[1].title == on.title                      # la que suena no se toca
+
+
 def test_motor_real_cola_con_prioridad_y_vuelta_al_selector(engine_proc, ad):
     titles = {t.id: t.title for t in ad.tracks()}
     on_air = lambda: next((d.title for d in ad.status().decks if d.playing and d.title), None)  # noqa: E731
