@@ -11,6 +11,7 @@
 #include <cctype>
 #include <cstdio>
 #include <ctime>
+#include <deque>
 #include <fstream>
 
 namespace {
@@ -23,13 +24,17 @@ size_t writeToFile(void* ptr, size_t sz, size_t nm, void* ud) {
   return std::fwrite(ptr, sz, nm, (FILE*)ud);
 }
 
-// Extensión (sin punto, en minúsculas) si el nombre es de audio soportado; "" si no.
-std::string audioSuffix(const std::string& name) {
+// Extensión (sin punto, en minúsculas) si el nombre es un medio reproducible
+// (audio o video para VJ); "" si no.
+std::string mediaSuffix(const std::string& name) {
   const size_t dot = name.rfind('.');
   if (dot == std::string::npos || dot + 1 >= name.size()) return "";
   std::string ext = name.substr(dot + 1);
   std::transform(ext.begin(), ext.end(), ext.begin(), ::tolower);
-  static const char* ok[] = {"mp3", "flac", "m4a", "wav", "opus", "ogg", "aac"};
+  static const char* ok[] = {// audio
+                             "mp3", "flac", "m4a", "wav", "opus", "ogg", "aac",
+                             // video (VJ)
+                             "mp4", "m4v", "mov", "mkv", "webm", "avi"};
   for (const char* e : ok)
     if (ext == e) return ext;
   return "";
@@ -136,8 +141,55 @@ std::vector<OneDriveSong> onedrive_parse_children(const std::string& json) {
         if (!jsonHasKey(obj, "folder")) {
           const std::string name = jsonStringField(obj, "name");
           const std::string id = jsonStringField(obj, "id");
-          const std::string suf = audioSuffix(name);
+          const std::string suf = mediaSuffix(name);
           if (!suf.empty() && !id.empty()) out.push_back({id, name, suf});
+        }
+        objStart = std::string::npos;
+      }
+      --depth;
+    } else if (c == ']') {
+      --depth;
+      if (depth == 0) break;
+    }
+    prev = c;
+  }
+  return out;
+}
+
+// Ids de las subcarpetas de una respuesta `children` (objetos con la clave
+// "folder"), para recorrer la biblioteca por género.
+std::vector<std::string> onedrive_parse_child_folders(const std::string& json) {
+  std::vector<std::string> out;
+  const size_t vp = json.find("\"value\"");
+  if (vp == std::string::npos) return out;
+  const size_t lb = json.find('[', vp);
+  if (lb == std::string::npos) return out;
+
+  int depth = 0;
+  bool inStr = false;
+  char prev = 0;
+  size_t objStart = std::string::npos;
+  for (size_t i = lb; i < json.size(); ++i) {
+    const char c = json[i];
+    if (inStr) {
+      if (c == '"' && prev != '\\') inStr = false;
+      prev = c;
+      continue;
+    }
+    if (c == '"') {
+      inStr = true;
+      prev = c;
+      continue;
+    }
+    if (c == '[' || c == '{') {
+      ++depth;
+      if (c == '{' && depth == 2) objStart = i;
+    } else if (c == '}') {
+      if (depth == 2 && objStart != std::string::npos) {
+        const std::string obj = json.substr(objStart, i - objStart + 1);
+        if (jsonHasKey(obj, "folder")) {
+          const std::string id = jsonStringField(obj, "id");
+          if (!id.empty()) out.push_back(id);
         }
         objStart = std::string::npos;
       }
@@ -252,19 +304,29 @@ std::string OneDriveClient::graphGet(const std::string& url, long* httpCode, std
 std::vector<OneDriveSong> OneDriveClient::listSongs(std::string* err) {
   std::vector<OneDriveSong> out;
   if (!ensureToken(err)) return out;
-  std::string url = "https://graph.microsoft.com/v1.0/drives/" + driveId_ + "/items/" +
-                    folderId_ + "/children?$select=id,name,size,folder,file&$top=200";
-  for (int page = 0; page < 50 && !url.empty(); ++page) {
-    long http = 0;
-    const std::string body = graphGet(url, &http, err);
-    if (http != 200) {
-      if (err && err->empty())
-        *err = "children http " + std::to_string(http) + ": " + jsonStringField(body, "message");
-      break;
+  // Recorrido en anchura de la carpeta y todas sus subcarpetas (por género).
+  std::deque<std::string> folders{folderId_};
+  int foldersVisited = 0;
+  const int kMaxFolders = 20000;  // tope de seguridad contra bibliotecas patológicas
+  while (!folders.empty() && foldersVisited < kMaxFolders) {
+    const std::string fid = folders.front();
+    folders.pop_front();
+    ++foldersVisited;
+    std::string url = "https://graph.microsoft.com/v1.0/drives/" + driveId_ + "/items/" +
+                      fid + "/children?$select=id,name,size,folder,file&$top=200";
+    for (int page = 0; page < 1000 && !url.empty(); ++page) {
+      long http = 0;
+      const std::string body = graphGet(url, &http, err);
+      if (http != 200) {
+        if (err && err->empty())
+          *err = "children http " + std::to_string(http) + ": " + jsonStringField(body, "message");
+        return out;  // error de red/token: devuelve lo acumulado hasta aquí
+      }
+      auto part = onedrive_parse_children(body);
+      out.insert(out.end(), part.begin(), part.end());
+      for (auto& sub : onedrive_parse_child_folders(body)) folders.push_back(sub);
+      url = jsonStringField(body, "@odata.nextLink");  // "" si no hay más páginas
     }
-    auto part = onedrive_parse_children(body);
-    out.insert(out.end(), part.begin(), part.end());
-    url = jsonStringField(body, "@odata.nextLink");  // "" si no hay más páginas
   }
   return out;
 }

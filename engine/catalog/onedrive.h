@@ -20,10 +20,14 @@ struct OneDriveSong {
   std::string suffix;  // extensión sin punto: mp3, flac, m4a, …
 };
 
-// Parser LIBRE y testeable sin red: extrae los archivos de audio de una
-// respuesta `children` de Microsoft Graph. Filtra por extensión conocida e
-// ignora subcarpetas y archivos que no son de audio.
+// Parser LIBRE y testeable sin red: extrae los archivos reproducibles (audio Y
+// video, para VJ) de una respuesta `children` de Microsoft Graph. Filtra por
+// extensión conocida e ignora subcarpetas y archivos no reproducibles.
 std::vector<OneDriveSong> onedrive_parse_children(const std::string& json);
+
+// Ids de las SUBCARPETAS presentes en una respuesta `children` (para recorrer
+// la biblioteca organizada por género). Testeable sin red.
+std::vector<std::string> onedrive_parse_child_folders(const std::string& json);
 
 class OneDriveClient {
  public:
@@ -46,8 +50,9 @@ class OneDriveClient {
   // acotada). true aunque la carpeta esté vacía; false si hay error de acceso.
   bool ping(std::string* err = nullptr);
 
-  // Archivos de audio de la carpeta (sigue @odata.nextLink). Vacío si falla o
-  // si la carpeta no tiene audio. err opcional recibe el motivo de un fallo.
+  // Archivos reproducibles (audio + video) de la carpeta y TODAS sus
+  // subcarpetas, de forma recursiva (sigue @odata.nextLink en cada nivel).
+  // Vacío si falla o no hay medios. err opcional recibe el motivo de un fallo.
   std::vector<OneDriveSong> listSongs(std::string* err = nullptr);
 
   // Descarga el archivo ORIGINAL de la canción a outPath. Graph responde 302 a

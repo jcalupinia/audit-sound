@@ -10,7 +10,7 @@
 #include <cstdlib>
 #include <string>
 
-// Respuesta `children` de ejemplo: 3 audios + 1 PDF + 1 subcarpeta.
+// Respuesta `children` de ejemplo: 3 audios + 1 video + 1 PDF + 1 subcarpeta.
 static const char* kSample = R"JSON({
   "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#drives('d')/items('f')/children",
   "value": [
@@ -18,27 +18,35 @@ static const char* kSample = R"JSON({
     { "id": "A2", "name": "Villancico.FLAC", "size": 31457280, "file": { "mimeType": "audio/flac" } },
     { "id": "F1", "name": "Portadas", "folder": { "childCount": 4 } },
     { "id": "D1", "name": "Notas de derechos.pdf", "size": 10240, "file": { "mimeType": "application/pdf" } },
+    { "id": "V1", "name": "Daddy Yankee - Gasolina.mp4", "size": 103312994, "file": { "mimeType": "video/mp4" } },
     { "id": "A3", "name": "Mix \"Fin de año\".m4a", "size": 10485760, "file": { "mimeType": "audio/mp4" } }
   ]
 })JSON";
 
 static void testOffline() {
   auto v = onedrive_parse_children(kSample);
-  std::printf("parse: %zu audios\n", v.size());
-  assert(v.size() == 3);
+  std::printf("parse: %zu medios\n", v.size());
+  assert(v.size() == 4);                          // 3 audio + 1 video; PDF y carpeta fuera
   assert(v[0].id == "A1" && v[0].suffix == "mp3");
-  assert(v[1].suffix == "flac");                 // extensión en mayúsculas → normalizada
-  assert(v[2].suffix == "m4a");                  // nombre con comillas escapadas
+  assert(v[1].suffix == "flac");                  // extensión en mayúsculas → normalizada
+  assert(v[2].suffix == "mp4");                   // video (VJ) incluido
+  assert(v[3].suffix == "m4a");                   // nombre con comillas escapadas
   for (auto& s : v) assert(!s.suffix.empty() && !s.id.empty());
 
-  // Review Focus: respuesta con @odata.nextLink y 0 audios → vector vacío, sin crash.
+  // Subcarpetas: devuelve los ids de carpeta (para el recorrido recursivo).
+  auto folders = onedrive_parse_child_folders(kSample);
+  assert(folders.size() == 1 && folders[0] == "F1");
+
+  // Review Focus: respuesta con @odata.nextLink y 0 medios → vector vacío, sin crash.
   const char* empty = R"JSON({"value": [], "@odata.nextLink": "https://x/next"})JSON";
   assert(onedrive_parse_children(empty).empty());
+  assert(onedrive_parse_child_folders(empty).empty());
 
-  // Review Focus: solo subcarpetas / no-audio → vacío.
-  const char* noaudio = R"JSON({"value":[{"id":"F","name":"Sub","folder":{"childCount":0}},
+  // Review Focus: solo subcarpetas / no-medios → sin medios, pero sí detecta la carpeta.
+  const char* nomedia = R"JSON({"value":[{"id":"F","name":"Sub","folder":{"childCount":0}},
                                           {"id":"T","name":"leeme.txt","file":{}}]})JSON";
-  assert(onedrive_parse_children(noaudio).empty());
+  assert(onedrive_parse_children(nomedia).empty());
+  assert(onedrive_parse_child_folders(nomedia).size() == 1);
 
   std::puts("onedrive_test (offline) OK");
 }
