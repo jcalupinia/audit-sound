@@ -5,6 +5,37 @@
 // Expone una API JS para la UI. El motor WASM nunca toca el hilo de audio.
 import { makeSharedBuffers, RING_FRAMES } from './ring.js';
 
+// Formatos que el motor WASM decodifica por sí mismo (sin FFmpeg): MP3, WAV, FLAC, Opus/Ogg.
+// Cualquier OTRO contenedor —sobre todo .mp4/.m4a/.mov con audio AAC, que el motor NO lee—
+// se decodifica aquí con el propio navegador y se le entrega al motor ya como WAV/PCM. Así el
+// mezclador reproduce el audio de videos .mp4 sin tocar la biblioteca ni recompilar el motor.
+const ENGINE_NATIVE_RE = /\.(mp3|wav|wave|flac|ogg|oga|opus)$/i;
+
+// Codifica un AudioBuffer (Web Audio) a WAV PCM 16-bit intercalado (hasta 2 canales).
+function audioBufferToWav(buf) {
+  const channels = Math.min(2, buf.numberOfChannels || 1);
+  const frames = buf.length;
+  const rate = buf.sampleRate | 0;
+  const L = buf.getChannelData(0);
+  const R = channels > 1 ? buf.getChannelData(1) : null;
+  const dataBytes = frames * channels * 2;           // 16-bit
+  const out = new ArrayBuffer(44 + dataBytes);
+  const dv = new DataView(out);
+  const wstr = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  wstr(0, 'RIFF'); dv.setUint32(4, 36 + dataBytes, true); wstr(8, 'WAVE');
+  wstr(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true);   // PCM
+  dv.setUint16(22, channels, true); dv.setUint32(24, rate, true);
+  dv.setUint32(28, rate * channels * 2, true); dv.setUint16(32, channels * 2, true);
+  dv.setUint16(34, 16, true); wstr(36, 'data'); dv.setUint32(40, dataBytes, true);
+  let o = 44;
+  const clamp = (x) => (x < -1 ? -1 : x > 1 ? 1 : x);
+  for (let i = 0; i < frames; i++) {
+    dv.setInt16(o, clamp(L[i]) * 32767, true); o += 2;
+    if (channels > 1) { dv.setInt16(o, clamp(R[i]) * 32767, true); o += 2; }
+  }
+  return out;
+}
+
 export class AudioBridge {
   constructor() {
     this.ctx = null;
@@ -62,10 +93,34 @@ export class AudioBridge {
 
   _send(msg) { if (this.worker) this.worker.postMessage(msg); }
 
+  // ¿Hace falta que el navegador pre-decodifique este formato? (todo lo que no sea nativo del motor)
+  _needsBrowserDecode(name) { return !ENGINE_NATIVE_RE.test(String(name || '')); }
+
+  // Decodifica bytes comprimidos (p.ej. el audio AAC de un .mp4) a WAV con el navegador.
+  async _decodeToWav(bytes) {
+    const OC = typeof OfflineAudioContext !== 'undefined' ? OfflineAudioContext
+             : (typeof webkitOfflineAudioContext !== 'undefined' ? webkitOfflineAudioContext : null);
+    if (!OC) throw new Error('OfflineAudioContext no disponible');
+    const rate = (this.ctx && this.ctx.sampleRate) ? this.ctx.sampleRate : 48000;
+    const oc = new OC(2, 1, rate);
+    const audioBuf = await oc.decodeAudioData(bytes.slice(0));  // slice: decodeAudioData consume el buffer
+    return audioBufferToWav(audioBuf);
+  }
+
+  // Devuelve bytes que el motor SÍ sabe abrir: los nativos tal cual; los demás (mp4/aac…)
+  // decodificados a WAV por el navegador. Si la decodificación falla, entrega el original.
+  async _engineBytes(bytes, name) {
+    if (!this._needsBrowserDecode(name)) return bytes;
+    try { return await this._decodeToWav(bytes); }
+    catch (e) { console.warn('[audio_bridge] no se pudo pre-decodificar «' + name + '»:', e); return bytes; }
+  }
+
   // Carga un archivo (File/Blob/ArrayBuffer) en un plato.
   async load(deck, fileOrBytes, name) {
-    const bytes = fileOrBytes instanceof ArrayBuffer ? fileOrBytes : await fileOrBytes.arrayBuffer();
-    this._send({ type: 'load', deck, bytes, name: name || (fileOrBytes.name || `deck${deck}`) });
+    const nm = name || (fileOrBytes && fileOrBytes.name) || `deck${deck}`;
+    let bytes = fileOrBytes instanceof ArrayBuffer ? fileOrBytes : await fileOrBytes.arrayBuffer();
+    bytes = await this._engineBytes(bytes, nm);
+    this._send({ type: 'load', deck, bytes, name: nm });
   }
 
   play(deck, on)         { this._send({ type: 'play', deck, on }); }
@@ -88,24 +143,30 @@ export class AudioBridge {
   requestWaveform(deck)  { this._send({ type: 'waveform', deck }); }
   // Modo B (copiloto): analiza una pista (bpm/tono/energía) sin cargarla ni ejecutarla.
   async analyze(fileOrBytes, name) {
-    const bytes = fileOrBytes instanceof ArrayBuffer ? fileOrBytes : await fileOrBytes.arrayBuffer();
-    this._send({ type: 'analyze', bytes, name: name || (fileOrBytes.name || 'track') });
+    const nm = name || (fileOrBytes && fileOrBytes.name) || 'track';
+    let bytes = fileOrBytes instanceof ArrayBuffer ? fileOrBytes : await fileOrBytes.arrayBuffer();
+    bytes = await this._engineBytes(bytes, nm);
+    this._send({ type: 'analyze', bytes, name: nm });
   }
   // Como analyze(), pero devuelve una promesa con {name,bpm,key,energy}. Lo usa la
   // biblioteca persistente para guardar los metadatos de cada pista que añade.
   async analyzeAwait(fileOrBytes, name) {
-    const bytes = fileOrBytes instanceof ArrayBuffer ? fileOrBytes : await fileOrBytes.arrayBuffer();
+    const nm = name || (fileOrBytes && fileOrBytes.name) || 'track';
+    let bytes = fileOrBytes instanceof ArrayBuffer ? fileOrBytes : await fileOrBytes.arrayBuffer();
+    bytes = await this._engineBytes(bytes, nm);
     const reqId = ++this._reqSeq;
     const p = new Promise((resolve) => this._pending.set(reqId, resolve));
-    this._send({ type: 'analyze', bytes, name: name || (fileOrBytes.name || 'track'), reqId });
+    this._send({ type: 'analyze', bytes, name: nm, reqId });
     return p;
   }
 
   // ---- Modo automático (AutoMix+Selector compartidos en WASM, P1) ----
   // Añade una pista a la biblioteca del selector (File/Blob/ArrayBuffer).
   async autoAdd(fileOrBytes, name) {
-    const bytes = fileOrBytes instanceof ArrayBuffer ? fileOrBytes : await fileOrBytes.arrayBuffer();
-    this._send({ type: 'auto_add', bytes, name: name || (fileOrBytes.name || 'track') });
+    const nm = name || (fileOrBytes && fileOrBytes.name) || 'track';
+    let bytes = fileOrBytes instanceof ArrayBuffer ? fileOrBytes : await fileOrBytes.arrayBuffer();
+    bytes = await this._engineBytes(bytes, nm);
+    this._send({ type: 'auto_add', bytes, name: nm });
   }
   autoTransition(seconds) { this._send({ type: 'auto_transition', seconds }); }
   autoSkip()              { this._send({ type: 'auto_skip' }); }
