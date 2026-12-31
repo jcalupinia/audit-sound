@@ -48,6 +48,21 @@ services:
       AUDIT_SOUND_SUBSONIC_USER: ${AUDIT_SOUND_SUBSONIC_USER:-}
       AUDIT_SOUND_SUBSONIC_PASS: ${AUDIT_SOUND_SUBSONIC_PASS:-}
       AUDIT_SOUND_SUBSONIC_PLAYLIST: ${AUDIT_SOUND_SUBSONIC_PLAYLIST:-}
+      # Fuente OneDrive (Microsoft Graph, SOLO LECTURA). Si se define el refresh
+      # token, TIENE PRIORIDAD sobre Subsonic y la carpeta local. La música se lee
+      # por streaming a la caché en RAM (tmpfs de abajo); nada queda en disco.
+      AUDIT_SOUND_ONEDRIVE_TENANT: ${AUDIT_SOUND_ONEDRIVE_TENANT:-}
+      AUDIT_SOUND_ONEDRIVE_CLIENT_ID: ${AUDIT_SOUND_ONEDRIVE_CLIENT_ID:-}
+      AUDIT_SOUND_ONEDRIVE_REFRESH_TOKEN: ${AUDIT_SOUND_ONEDRIVE_REFRESH_TOKEN:-}
+      AUDIT_SOUND_ONEDRIVE_DRIVE_ID: ${AUDIT_SOUND_ONEDRIVE_DRIVE_ID:-}
+      AUDIT_SOUND_ONEDRIVE_FOLDER_ID: ${AUDIT_SOUND_ONEDRIVE_FOLDER_ID:-}
+      # Solo si el tenant obliga cliente confidencial (normalmente vacío):
+      AUDIT_SOUND_ONEDRIVE_CLIENT_SECRET: ${AUDIT_SOUND_ONEDRIVE_CLIENT_SECRET:-}
+      AUDIT_SOUND_ONEDRIVE_CACHE_DIR: /cache/onedrive
+      AUDIT_SOUND_ONEDRIVE_KEEP: ${AUDIT_SOUND_ONEDRIVE_KEEP:-3}
+      # Opcional: persistir el refresh token rotado entre reinicios. Vacío = se
+      # re-siembra del env al reiniciar (el refresh token sigue válido ~90 días).
+      AUDIT_SOUND_ONEDRIVE_TOKEN_STORE: ${AUDIT_SOUND_ONEDRIVE_TOKEN_STORE:-}
       # Biblioteca libre incluida en la imagen: latina (por defecto) | house | todas.
       AUDIT_SOUND_BIBLIOTECA: ${AUDIT_SOUND_BIBLIOTECA:-latina}
       AUDIT_SOUND_TRANSITION: ${AUDIT_SOUND_TRANSITION:-8}
@@ -77,6 +92,11 @@ services:
       # Volumen con nombre (vacío por defecto → suena la DEMO). Para usar TU música,
       # sustituir por un bind:  - ${MUSIC_DIR}:/music:ro
       - audit_music:/music:ro
+      # Caché de la fuente OneDrive en RAM (tmpfs): la música nunca toca el disco.
+      - type: tmpfs
+        target: /cache/onedrive
+        tmpfs:
+          size: 536870912   # 512 MB (suficiente para 2-4 pistas; subir si usas FLAC grandes)
     healthcheck:
       test: ["CMD-SHELL", "pgrep -f '[a]udit_sound_server' > /dev/null || exit 1"]
       interval: 30s
