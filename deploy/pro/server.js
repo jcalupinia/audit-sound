@@ -10,6 +10,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const { createOneDrive } = require('./onedrive');
 
 const ROOT = path.resolve(process.env.WEB_ROOT || '/app/web');
 const PORT = parseInt(process.env.PORT || '80', 10);
@@ -170,6 +171,9 @@ try {
   if (allowDemo) body += `window.AUDIT_SOUND_ALLOW_DEMO=true;\n`;
   // Solo se publica SI hay agente (nunca su URL interna ni credenciales).
   body += `window.AUDIT_SOUND_AGENT=${AGENT.url ? 'true' : 'false'};\n`;
+  // Avisa al navegador si la biblioteca de OneDrive está disponible (nunca el token).
+  body += `window.AUDIT_SOUND_ONEDRIVE=${ONEDRIVE.enabled ? 'true' : 'false'};\n`;
+  if (ONEDRIVE.enabled && ONEDRIVE.folderId) body += `window.AUDIT_SOUND_ONEDRIVE_ROOT=${JSON.stringify(ONEDRIVE.folderId)};\n`;
   fs.writeFileSync(path.join(ROOT, 'config.js'), body);
   if (listen) console.log('config.js: LISTEN_URL=' + listen);
   console.log('config.js: música libre ' + (OM.clientId ? 'ACTIVADA (Jamendo)' : 'desactivada (sin JAMENDO_CLIENT_ID)'));
@@ -210,6 +214,9 @@ function headers(type) {
 }
 function send(res, code, body, type) { res.writeHead(code, headers(type)); res.end(body); }
 function sendJson(res, code, obj) { res.writeHead(code, headers('application/json')); res.end(JSON.stringify(obj)); }
+
+// --- Puente OneDrive (SOLO LECTURA): biblioteca de "AUDIT SOUND MUSICA" en la consola.
+const ONEDRIVE = createOneDrive({ headers });
 
 // --- Proxy: búsqueda en Jamendo (devuelve una lista normalizada) ---
 async function handleSearch(u, res) {
@@ -339,6 +346,8 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/openmusic/audio') { handleAudio(u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
   if (pathname === '/api/archive/search') { handleArchiveSearch(u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
   if (pathname === '/api/archive/audio') { handleArchiveAudio(u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
+  if (pathname === '/api/onedrive/children') { ONEDRIVE.handleChildren(u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
+  if (pathname === '/api/onedrive/audio') { ONEDRIVE.handleAudio(req, u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
 
   // Compatibilidad con enlaces/marcadores viejos bajo /pro/: este sitio se sirve en la
   // RAÍZ del dominio (WEB_ROOT=web/pro), así que /pro/login.html no existe. Antes caía al
