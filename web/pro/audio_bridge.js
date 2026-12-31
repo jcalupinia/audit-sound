@@ -10,6 +10,8 @@ import { makeSharedBuffers, RING_FRAMES } from './ring.js';
 // se decodifica aquí con el propio navegador y se le entrega al motor ya como WAV/PCM. Así el
 // mezclador reproduce el audio de videos .mp4 sin tocar la biblioteca ni recompilar el motor.
 const ENGINE_NATIVE_RE = /\.(mp3|wav|wave|flac|ogg|oga|opus)$/i;
+// Contenedores que además traen imagen (VJ): se montan en la pantalla del plato.
+const VIDEO_RE = /\.(mp4|m4v|mov|webm|mkv|avi|3gp|ogv)$/i;
 
 // Codifica un AudioBuffer (Web Audio) a WAV PCM 16-bit intercalado (hasta 2 canales).
 function audioBufferToWav(buf) {
@@ -48,6 +50,8 @@ export class AudioBridge {
     this._buffers = makeSharedBuffers();
     this._pending = new Map(); // reqId -> resolve (para analyzeAwait)
     this._reqSeq = 0;
+    this._vj = null;           // pantalla de video (VJ), se crea al cargar el primer video
+    this._vjX = 0.5;           // posición del crossfader para el fundido de imagen (0=A, 1=B)
   }
 
   // Debe llamarse desde un gesto del usuario (click) para cumplir la política de autoplay.
@@ -67,7 +71,7 @@ export class AudioBridge {
     this.worker.onmessage = (e) => {
       const m = e.data;
       if (m.type === 'ready') this.ready = true;
-      else if (m.type === 'status' && this.onStatus) this.onStatus(m);
+      else if (m.type === 'status') { this._vjSync(m.decks); if (this.onStatus) this.onStatus(m); }
       else if (m.type === 'loaded' && this.onLoaded) this.onLoaded(m);
       else if (m.type === 'waveform' && this.onWaveform) this.onWaveform(m);
       else if (m.type === 'analyzed') {
@@ -115,15 +119,105 @@ export class AudioBridge {
     catch (e) { console.warn('[audio_bridge] no se pudo pre-decodificar «' + name + '»:', e); return bytes; }
   }
 
+  // ---- Video / VJ: una pantalla por plato, sincronizada con el motor y el crossfader ----
+  // El audio lo produce SIEMPRE el motor (el video va mudo); el video solo sigue la
+  // posición/estado del plato. Así un .mp4 se mezcla completo: suena por el motor y la
+  // imagen se funde con el crossfader. La biblioteca no se toca.
+  _vjEnsure() {
+    if (this._vj || typeof document === 'undefined') return this._vj;
+    const wrap = document.createElement('div');
+    wrap.id = 'vjStage';
+    wrap.style.cssText = 'position:fixed;top:10px;left:50%;transform:translateX(-50%);' +
+      'width:min(480px,92vw);aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;' +
+      'z-index:9999;box-shadow:0 8px 30px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.12)';
+    const mkVid = () => {
+      const v = document.createElement('video');
+      v.muted = true; v.playsInline = true; v.preload = 'auto'; v.loop = false; v.dataset.has = '0';
+      v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0';
+      wrap.appendChild(v); return v;
+    };
+    const vids = [mkVid(), mkVid()];
+    const hide = document.createElement('button');
+    hide.textContent = '✕'; hide.title = 'Ocultar video';
+    hide.style.cssText = 'position:absolute;top:6px;right:6px;z-index:2;background:rgba(0,0,0,.55);' +
+      'color:#fff;border:0;border-radius:6px;padding:2px 8px;cursor:pointer;font:12px system-ui';
+    hide.addEventListener('click', () => { wrap.style.display = 'none'; });
+    wrap.appendChild(hide);
+    document.body.appendChild(wrap);
+    this._vj = { wrap, vids, urls: [null, null] };
+    this._vjApplyOpacity();
+    return this._vj;
+  }
+
+  _vjApplyOpacity() {
+    const vj = this._vj; if (!vj) return;
+    const a = vj.vids[0], b = vj.vids[1];
+    const hasA = a && a.dataset.has === '1', hasB = b && b.dataset.has === '1';
+    const x = (this._vjX == null) ? 0.5 : this._vjX;
+    if (a) a.style.opacity = hasB ? String(1 - x) : (hasA ? '1' : '0');
+    if (b) b.style.opacity = hasA ? String(x) : (hasB ? '1' : '0');
+  }
+
+  _vjLoad(deck, fileOrBytes, name) {
+    const vj = this._vjEnsure(); if (!vj) return;
+    const v = vj.vids[deck]; if (!v) return;
+    const blob = (typeof Blob !== 'undefined' && fileOrBytes instanceof Blob)
+      ? fileOrBytes : new Blob([fileOrBytes], { type: 'video/mp4' });
+    if (vj.urls[deck]) { try { URL.revokeObjectURL(vj.urls[deck]); } catch (e) {} }
+    const url = URL.createObjectURL(blob); vj.urls[deck] = url;
+    v.src = url; v.dataset.has = '1'; try { v.currentTime = 0; } catch (e) {}
+    vj.wrap.style.display = '';
+    this._vjApplyOpacity();
+  }
+
+  _vjClear(deck) {
+    const vj = this._vj; if (!vj) return; const v = vj.vids[deck]; if (!v) return;
+    try { v.pause(); } catch (e) {}
+    v.removeAttribute('src'); try { v.load(); } catch (e) {}
+    v.dataset.has = '0';
+    if (vj.urls[deck]) { try { URL.revokeObjectURL(vj.urls[deck]); } catch (e) {} vj.urls[deck] = null; }
+    this._vjApplyOpacity();
+  }
+
+  _vjPlay(deck, on) {
+    const vj = this._vj; if (!vj) return; const v = vj.vids[deck];
+    if (!v || v.dataset.has !== '1') return;
+    if (on) v.play().catch(() => {}); else v.pause();
+  }
+
+  _vjRate(deck, rate) {
+    const vj = this._vj; if (!vj) return; const v = vj.vids[deck];
+    if (v && v.dataset.has === '1' && rate > 0) { try { v.playbackRate = rate; } catch (e) {} }
+  }
+
+  _vjCrossfade(x) { this._vjX = x; this._vjApplyOpacity(); }
+
+  // Pega cada video a la posición/estado del plato (el motor es el reloj maestro).
+  _vjSync(decks) {
+    const vj = this._vj; if (!vj || !decks) return;
+    for (const dk of decks) {
+      const v = vj.vids[dk.deck]; if (!v || v.dataset.has !== '1') continue;
+      if (dk.playing && v.paused) v.play().catch(() => {});
+      else if (!dk.playing && !v.paused) v.pause();
+      const pos = +dk.pos || 0;
+      if (Number.isFinite(pos) && Math.abs(v.currentTime - pos) > 0.3) {
+        try { v.currentTime = pos; } catch (e) {}
+      }
+    }
+  }
+
   // Carga un archivo (File/Blob/ArrayBuffer) en un plato.
   async load(deck, fileOrBytes, name) {
     const nm = name || (fileOrBytes && fileOrBytes.name) || `deck${deck}`;
+    // Video (VJ): si trae imagen, móntalo en la pantalla del plato; si no, limpia esa pantalla.
+    try { if (VIDEO_RE.test(nm)) this._vjLoad(deck, fileOrBytes, nm); else this._vjClear(deck); }
+    catch (e) { console.warn('[audio_bridge] video no disponible:', e); }
     let bytes = fileOrBytes instanceof ArrayBuffer ? fileOrBytes : await fileOrBytes.arrayBuffer();
     bytes = await this._engineBytes(bytes, nm);
     this._send({ type: 'load', deck, bytes, name: nm });
   }
 
-  play(deck, on)         { this._send({ type: 'play', deck, on }); }
+  play(deck, on)         { this._vjPlay(deck, on); this._send({ type: 'play', deck, on }); }
   seek(deck, s)          { this._send({ type: 'seek', deck, s }); }
   cue(deck)              { this._send({ type: 'cue', deck }); }
   jumpCue(deck)          { this._send({ type: 'jumpcue', deck }); }
@@ -131,10 +225,10 @@ export class AudioBridge {
   eq(deck, low, mid, high){ this._send({ type: 'eq', deck, low, mid, high }); }
   filter(deck, v)        { this._send({ type: 'filter', deck, v }); }
   fader(deck, v)         { this._send({ type: 'fader', deck, v }); }
-  rate(deck, v)          { this._send({ type: 'rate', deck, v }); }
+  rate(deck, v)          { this._vjRate(deck, v); this._send({ type: 'rate', deck, v }); }
   keylock(deck, on)      { this._send({ type: 'keylock', deck, on }); }
   master(v)              { this._send({ type: 'master', v }); }
-  xfader(x)              { this._send({ type: 'xfader', x }); }
+  xfader(x)              { this._vjCrossfade(x); this._send({ type: 'xfader', x }); }
   hotcueSet(deck, i, s)  { this._send({ type: 'hotcue_set', deck, index: i, s }); }
   hotcueJump(deck, i)    { this._send({ type: 'hotcue_jump', deck, index: i }); }
   hotcueClear(deck, i)   { this._send({ type: 'hotcue_clear', deck, index: i }); }
