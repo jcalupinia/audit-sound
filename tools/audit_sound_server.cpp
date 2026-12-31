@@ -15,6 +15,7 @@
 #include "control_api.h"
 #include "dj_engine.h"
 #include "selector.h"
+#include "onedrive.h"
 #include "subsonic.h"
 
 #include <algorithm>
@@ -32,6 +33,7 @@
 #include <string>
 #include <thread>
 #include <unordered_map>
+#include <random>
 #include <vector>
 
 namespace fs = std::filesystem;
@@ -108,6 +110,48 @@ static int nextSubsonic(void* user, char* out, int cap) {
   return 1;
 }
 
+// ---- Proveedor: OneDrive / Microsoft Graph (descarga a caché en RAM) ----
+// Lista la carpeta (barajada, en bucle), descarga cada pista a la caché (tmpfs)
+// y conserva solo las últimas `keep`. Si una descarga falla, salta a la
+// siguiente (no corta el stream).
+struct OneDriveProvider {
+  OneDriveClient* client = nullptr;
+  std::string cacheDir;
+  int keep = 3;
+  std::mutex mu;
+  std::deque<OneDriveSong> queue;
+  std::deque<std::string> recent;
+  long counter = 0;
+};
+static int nextOneDrive(void* user, char* out, int cap) {
+  auto* p = static_cast<OneDriveProvider*>(user);
+  std::lock_guard<std::mutex> lk(p->mu);
+  for (int attempt = 0; attempt < 8; ++attempt) {  // tolera descargas fallidas
+    if (p->queue.empty()) {
+      auto songs = p->client->listSongs();
+      std::shuffle(songs.begin(), songs.end(), std::mt19937(std::random_device{}()));
+      for (auto& s : songs) p->queue.push_back(s);
+    }
+    if (p->queue.empty()) return 0;  // carpeta vacía o sin audio
+    const OneDriveSong s = p->queue.front();
+    p->queue.pop_front();
+    const std::string path = p->cacheDir + "/t" + std::to_string(p->counter++) + "." + s.suffix;
+    if (!p->client->download(s, path)) continue;  // salta la pista y prueba otra
+    std::snprintf(out, (size_t)cap, "%s", path.c_str());
+    if (!s.name.empty()) {
+      std::lock_guard<std::mutex> lk2(gTitlesMu);
+      gTitles[path] = s.name;
+    }
+    p->recent.push_back(path);
+    while ((int)p->recent.size() > p->keep) {
+      std::remove(p->recent.front().c_str());
+      p->recent.pop_front();
+    }
+    return 1;
+  }
+  return 0;
+}
+
 // Fase 2 · B2: la cola del agente tiene prioridad; si está vacía, el Selector decide
 // exactamente como antes (su algoritmo no se modifica). 'api' se fija cuando arranca la
 // Control API: hasta entonces solo decide el Selector.
@@ -173,13 +217,41 @@ int main(int argc, char** argv) {
   Selector selector;
   SubsonicClient* subClient = nullptr;
   SubsonicProvider sub;
+  OneDriveClient* odClient = nullptr;
+  OneDriveProvider od;
   NextTrackChain chain;
   chain.sel = &selector;
   std::vector<TrackMeta> metas;
   std::string localDir;  // carpeta local de música (para generos.txt)
 
+  auto odEnv = [](const char* k) {
+    const char* v = std::getenv(k);
+    return std::string(v ? v : "");
+  };
+  const char* odRt = std::getenv("AUDIT_SOUND_ONEDRIVE_REFRESH_TOKEN");
   const char* subUrl = std::getenv("AUDIT_SOUND_SUBSONIC_URL");
-  if (subUrl && subUrl[0]) {
+  if (odRt && odRt[0]) {
+    odClient = new OneDriveClient(
+        odEnv("AUDIT_SOUND_ONEDRIVE_TENANT"), odEnv("AUDIT_SOUND_ONEDRIVE_CLIENT_ID"), odRt,
+        odEnv("AUDIT_SOUND_ONEDRIVE_DRIVE_ID"), odEnv("AUDIT_SOUND_ONEDRIVE_FOLDER_ID"),
+        odEnv("AUDIT_SOUND_ONEDRIVE_CLIENT_SECRET"), odEnv("AUDIT_SOUND_ONEDRIVE_TOKEN_STORE"));
+    std::string err;
+    if (!odClient->ping(&err)) {
+      std::fprintf(stderr, "OneDrive no responde: %s\n", err.c_str());
+      return 1;  // NO cae a otra fuente: el error de acceso debe verse.
+    }
+    od.client = odClient;
+    od.cacheDir = odEnv("AUDIT_SOUND_ONEDRIVE_CACHE_DIR");
+    if (od.cacheDir.empty()) od.cacheDir = "/dev/shm/audit_sound_onedrive";
+    if (const char* k = std::getenv("AUDIT_SOUND_ONEDRIVE_KEEP")) {
+      const int kk = std::atoi(k);
+      if (kk > 0) od.keep = kk;
+    }
+    std::error_code ec;
+    fs::create_directories(od.cacheDir, ec);
+    automix_set_next_track(am, nextOneDrive, &od);
+    std::printf("audit_sound_server: fuente OneDrive (caché RAM %s)\n", od.cacheDir.c_str());
+  } else if (subUrl && subUrl[0]) {
     const char* u = std::getenv("AUDIT_SOUND_SUBSONIC_USER");
     const char* pw = std::getenv("AUDIT_SOUND_SUBSONIC_PASS");
     const char* pl = std::getenv("AUDIT_SOUND_SUBSONIC_PLAYLIST");
