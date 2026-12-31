@@ -52,6 +52,7 @@ add_library(audit_sound_engine STATIC
   ${ROOT}/engine/last_error.cpp
   ${ROOT}/engine/automix/automix.cpp
   ${ROOT}/engine/catalog/subsonic.cpp
+  ${ROOT}/engine/catalog/onedrive.cpp
   ${ROOT}/engine/selector/selector.cpp
   ${ROOT}/engine/api/control_api.cpp
 )
@@ -101,6 +102,10 @@ target_link_libraries(silence_test PRIVATE audit_sound_engine Threads::Threads)
 # Prueba del cliente Subsonic/Navidrome (M2): MD5, ping, listado, descarga.
 add_executable(subsonic_test ${ROOT}/tools/subsonic_test.cpp)
 target_link_libraries(subsonic_test PRIVATE audit_sound_engine Threads::Threads)
+
+# Prueba del cliente OneDrive/Graph: parser offline + modo en vivo (OD_* env).
+add_executable(onedrive_test ${ROOT}/tools/onedrive_test.cpp)
+target_link_libraries(onedrive_test PRIVATE audit_sound_engine Threads::Threads PkgConfig::CURL)
 
 # Prueba del selector inteligente (M4): armonía/tempo/energía/anti-repetición.
 add_executable(selector_test ${ROOT}/tools/selector_test.cpp)
