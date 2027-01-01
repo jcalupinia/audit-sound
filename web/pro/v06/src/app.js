@@ -1595,7 +1595,6 @@ window.__ASLIVE={time:()=>LIVE_AUDIO?LIVE_AUDIO.currentTime:0,paused:()=>!LIVE_A
 if(!state.streamUrl&&typeof window.AUDIT_SOUND_STREAM==='string'&&safeUrl(window.AUDIT_SOUND_STREAM))state.streamUrl=window.AUDIT_SOUND_STREAM;
 if(ccEnabled()){root.innerHTML='<main class="cc-gate" role="status">Comprobando tu sesión AUDIT-IA…</main>';ccEnter()}
 else render();
-})();
 
 // --- Biblioteca OneDrive en la consola (navegación del árbol real) ---
 // Se activa cuando el servidor publica window.AUDIT_SOUND_ONEDRIVE=true (hay credenciales
@@ -1666,3 +1665,7 @@ function onedrivePanel() {
   return `<section class="panel"><div class="panel-head"><h2>♫ Biblioteca OneDrive</h2>${button('↻ Actualizar', 'od-refresh')}</div><div class="od-crumbs">${crumbs}</div><div class="small spaced">Carpeta: <b>${esc(cur.name)}</b>. Elige un video o pista y cárgalo al Deck A o B para mezclar.</div>${bodyHtml}</section>`;
 }
 function odSize(n) { if (n >= 1e9) return (n / 1e9).toFixed(1) + ' GB'; if (n >= 1e6) return Math.round(n / 1e6) + ' MB'; return Math.round(n / 1e3) + ' KB'; }
+
+// Cierra la IIFE abierta en 01-core-console.js. El bloque OneDrive debe quedar DENTRO del
+// mismo ámbito para ver state/button/esc/render/etc. (antes cerraba en 08 y OneDrive quedaba fuera).
+})();

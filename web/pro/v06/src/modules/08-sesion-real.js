@@ -38,4 +38,3 @@ window.__ASLIVE={time:()=>LIVE_AUDIO?LIVE_AUDIO.currentTime:0,paused:()=>!LIVE_A
 if(!state.streamUrl&&typeof window.AUDIT_SOUND_STREAM==='string'&&safeUrl(window.AUDIT_SOUND_STREAM))state.streamUrl=window.AUDIT_SOUND_STREAM;
 if(ccEnabled()){root.innerHTML='<main class="cc-gate" role="status">Comprobando tu sesión AUDIT-IA…</main>';ccEnter()}
 else render();
-})();
