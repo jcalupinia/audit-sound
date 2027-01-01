@@ -144,11 +144,21 @@ class OneDriveClient {
   }
 
   // URL de descarga pre-autenticada de Graph (corta vida, admite Range). Para streaming.
+  // IMPORTANTE: Graph solo incluye la anotación @microsoft.graph.downloadUrl cuando NO se
+  // restringe la respuesta con $select (al usar $select la omite). Por eso se pide el item
+  // completo; si aun así no viniera, se cae al endpoint /content, que responde 302 hacia la
+  // misma URL pre-autenticada.
   async getDownloadUrl(itemId) {
     const j = await this.graphGet(
-      `${GRAPH}/drives/${encodeURIComponent(this.driveId)}/items/${encodeURIComponent(itemId)}` +
-      '?$select=id,name,size,@microsoft.graph.downloadUrl');
-    const dl = j['@microsoft.graph.downloadUrl'];
+      `${GRAPH}/drives/${encodeURIComponent(this.driveId)}/items/${encodeURIComponent(itemId)}`);
+    let dl = j['@microsoft.graph.downloadUrl'] || j['@content.downloadUrl'];
+    if (!dl) {
+      await this.ensureToken();
+      const r = await fetch(
+        `${GRAPH}/drives/${encodeURIComponent(this.driveId)}/items/${encodeURIComponent(itemId)}/content`,
+        { headers: { Authorization: 'Bearer ' + this.accessToken }, redirect: 'manual' });
+      dl = r.headers.get('location') || '';
+    }
     if (!dl) throw new Error('el item no tiene URL de descarga (¿es una carpeta?)');
     return { url: dl, name: j.name || '', size: Number(j.size || 0) };
   }
