@@ -10,10 +10,16 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { createOneDrive } = require('./onedrive');
+const { Readable } = require('stream');
+const onedrive = require('./onedrive.js');
 
 const ROOT = path.resolve(process.env.WEB_ROOT || '/app/web');
 const PORT = parseInt(process.env.PORT || '80', 10);
+
+// --- OneDrive (Microsoft Graph, solo lectura) ---
+// Cliente configurado desde el entorno, o null si faltan credenciales: en ese caso la
+// consola simplemente no ofrece la biblioteca OneDrive (sin romper nada).
+const OD = onedrive.fromEnv(process.env);
 
 // --- Música libre (Jamendo) ---
 const OM = {
@@ -154,6 +160,10 @@ try {
   if (stream) body += `window.AUDIT_SOUND_STREAM=${JSON.stringify(stream)};\n`;
   body += `window.AUDIT_SOUND_OPENMUSIC=${OM.clientId ? 'true' : 'false'};\n`;
   body += `window.AUDIT_SOUND_ARCHIVE=${IA.enabled ? 'true' : 'false'};\n`;
+  // OneDrive: solo se publica si hay credenciales. Se expone el itemId de la carpeta
+  // raíz para que la consola empiece a navegar ahí (nunca el token ni el driveId).
+  body += `window.AUDIT_SOUND_ONEDRIVE=${OD ? 'true' : 'false'};\n`;
+  if (OD) body += `window.AUDIT_SOUND_ONEDRIVE_ROOT=${JSON.stringify(OD.folderId)};\n`;
   // Enlace al Command Center (AuditBrain): el login de la consola reutiliza las
   // Cuentas de Aplicaciones AUDIT-IA. AUDIT_SOUND_CC_API = base del backend
   // INCLUYENDO el prefijo de la API: "https://api.audit-ia.ec/api/v1". Los paths
@@ -171,13 +181,11 @@ try {
   if (allowDemo) body += `window.AUDIT_SOUND_ALLOW_DEMO=true;\n`;
   // Solo se publica SI hay agente (nunca su URL interna ni credenciales).
   body += `window.AUDIT_SOUND_AGENT=${AGENT.url ? 'true' : 'false'};\n`;
-  // Avisa al navegador si la biblioteca de OneDrive está disponible (nunca el token).
-  body += `window.AUDIT_SOUND_ONEDRIVE=${ONEDRIVE.enabled ? 'true' : 'false'};\n`;
-  if (ONEDRIVE.enabled && ONEDRIVE.folderId) body += `window.AUDIT_SOUND_ONEDRIVE_ROOT=${JSON.stringify(ONEDRIVE.folderId)};\n`;
   fs.writeFileSync(path.join(ROOT, 'config.js'), body);
   if (listen) console.log('config.js: LISTEN_URL=' + listen);
   console.log('config.js: música libre ' + (OM.clientId ? 'ACTIVADA (Jamendo)' : 'desactivada (sin JAMENDO_CLIENT_ID)'));
   console.log('config.js: Internet Archive ' + (IA.enabled ? 'ACTIVADO' : 'desactivado'));
+  console.log('config.js: OneDrive ' + (OD ? 'ACTIVADO (biblioteca Graph de solo lectura)' : 'desactivado (faltan credenciales AUDIT_SOUND_ONEDRIVE_*)'));
   console.log('config.js: agente DJ ' + (AGENT.url ? 'CONECTADO por proxy' : 'sin configurar (modo demostración)'));
   console.log('config.js: Command Center ' + (ccApi
     ? ('LIGADO (' + ccApi + ')')
@@ -214,9 +222,6 @@ function headers(type) {
 }
 function send(res, code, body, type) { res.writeHead(code, headers(type)); res.end(body); }
 function sendJson(res, code, obj) { res.writeHead(code, headers('application/json')); res.end(JSON.stringify(obj)); }
-
-// --- Puente OneDrive (SOLO LECTURA): biblioteca de "AUDIT SOUND MUSICA" en la consola.
-const ONEDRIVE = createOneDrive({ headers });
 
 // --- Proxy: búsqueda en Jamendo (devuelve una lista normalizada) ---
 async function handleSearch(u, res) {
@@ -337,6 +342,57 @@ async function handleArchiveAudio(u, res) {
   res.end(buf);
 }
 
+// --- OneDrive: listar los hijos de una carpeta (navegación del árbol) ---
+// GET /api/onedrive/list[?id=<itemId>]  -> {folders:[{id,name,count}], files:[{id,name,size,kind}]}
+// Sin id, lista la carpeta raíz configurada. El driveId es fijo del servidor, así que el
+// cliente solo puede navegar DENTRO de esa unidad.
+async function handleOnedriveList(u, res) {
+  if (!OD) return sendJson(res, 503, { error: 'OneDrive no está configurado en el servidor.' });
+  const id = u.searchParams.get('id') || OD.folderId;
+  if (!onedrive.isValidItemId(id)) return sendJson(res, 400, { error: 'id de carpeta inválido' });
+  try {
+    const out = await OD.listChildren(id);
+    sendJson(res, 200, out);
+  } catch (e) {
+    sendJson(res, (e && e.status) || 502, { error: 'OneDrive: ' + (e && e.message || e) });
+  }
+}
+
+// --- OneDrive: stream de un archivo (video/audio) con soporte de Range ---
+// GET /api/onedrive/stream?id=<itemId>  -> reenvía la descarga pre-autenticada de Graph,
+// propagando el Range del navegador y el cuerpo por chunks (NO carga el archivo a memoria,
+// indispensable para videos de varios GB).
+async function handleOnedriveStream(req, res, u) {
+  if (!OD) return sendJson(res, 503, { error: 'OneDrive no está configurado en el servidor.' });
+  const id = u.searchParams.get('id') || '';
+  if (!onedrive.isValidItemId(id)) return sendJson(res, 400, { error: 'id de archivo inválido' });
+  let dl;
+  try { dl = await OD.getDownloadUrl(id); }
+  catch (e) { return sendJson(res, (e && e.status) || 502, { error: 'OneDrive: ' + (e && e.message || e) }); }
+
+  const fwd = {};
+  if (req.headers.range) fwd.Range = req.headers.range;
+  let r;
+  try { r = await fetch(dl.url, { headers: fwd, redirect: 'follow' }); }
+  catch (e) { return sendJson(res, 502, { error: 'no se pudo descargar de OneDrive: ' + (e.message || e) }); }
+  if (!r.ok && r.status !== 206) return sendJson(res, 502, { error: 'OneDrive respondió HTTP ' + r.status });
+
+  const ext = path.extname(dl.name || '').toLowerCase();
+  const ct = r.headers.get('content-type') || TYPES[ext] || 'application/octet-stream';
+  const out = { ...headers(ct), 'Accept-Ranges': 'bytes' };
+  for (const h of ['content-length', 'content-range']) {
+    const v = r.headers.get(h);
+    if (v) out[h === 'content-length' ? 'Content-Length' : 'Content-Range'] = v;
+  }
+  res.writeHead(r.status, out);
+  if (req.method === 'HEAD' || !r.body) return res.end();
+  // Cuerpo por chunks: web ReadableStream -> stream Node, con limpieza ante desconexión.
+  const body = Readable.fromWeb(r.body);
+  body.on('error', () => { try { res.destroy(); } catch (e) { /* */ } });
+  res.on('close', () => { try { body.destroy(); } catch (e) { /* */ } });
+  body.pipe(res);
+}
+
 const server = http.createServer((req, res) => {
   const u = new URL(req.url || '/', `http://localhost:${PORT}`);
   const pathname = decodeURIComponent(u.pathname);
@@ -346,8 +402,8 @@ const server = http.createServer((req, res) => {
   if (pathname === '/api/openmusic/audio') { handleAudio(u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
   if (pathname === '/api/archive/search') { handleArchiveSearch(u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
   if (pathname === '/api/archive/audio') { handleArchiveAudio(u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
-  if (pathname === '/api/onedrive/children') { ONEDRIVE.handleChildren(u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
-  if (pathname === '/api/onedrive/audio') { ONEDRIVE.handleAudio(req, u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
+  if (pathname === '/api/onedrive/list') { handleOnedriveList(u, res).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
+  if (pathname === '/api/onedrive/stream') { handleOnedriveStream(req, res, u).catch((e) => sendJson(res, 500, { error: String(e && e.message || e) })); return; }
 
   // Compatibilidad con enlaces/marcadores viejos bajo /pro/: este sitio se sirve en la
   // RAÍZ del dominio (WEB_ROOT=web/pro), así que /pro/login.html no existe. Antes caía al
