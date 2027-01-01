@@ -1,198 +1,189 @@
-// Puente de SOLO LECTURA a OneDrive (Microsoft Graph) para la consola PRO.
+// Cliente OneDrive / Microsoft Graph (SOLO LECTURA) para el servidor de la consola.
+// Reutiliza el mismo esquema de autorización que el motor C++ (engine/catalog/onedrive):
+// OAuth2 por *refresh token* delegado, scopes Files.Read + offline_access. Microsoft
+// rota el refresh token en cada refresco; si se configura un tokenStore, se persiste el
+// nuevo y se prefiere sobre el inicial. No guarda copias de los archivos: solo lista
+// carpetas y devuelve la URL de descarga pre-autenticada de Graph para hacer streaming.
 //
-// Permite que la BIBLIOTECA del navegador muestre tu carpeta "AUDIT SOUND MUSICA"
-// (navegando Bloque -> Género -> pistas) y cargue cualquier pista (MP3 o video MP4)
-// a un plato. El servidor habla con Graph usando el MISMO refresh token que la radio
-// (variables AUDIT_SOUND_ONEDRIVE_*), así el token vive solo aquí (entorno) y nunca
-// llega al navegador ni al repo.
-//
-// Expone una fábrica createOneDrive({ headers }) que devuelve:
-//   enabled            -> true si hay refresh token configurado
-//   folderId           -> id de la carpeta raíz (AUDIT SOUND MUSICA)
-//   handleChildren(u, res)        -> lista subcarpetas + pistas de una carpeta (JSON)
-//   handleAudio(req, u, res)      -> entrega (stream, con Range) una pista por su id
-//
-// No usa dependencias externas: fetch nativo (Node 18+) y stream.Readable.fromWeb.
-const { Readable } = require('stream');
+// Config por entorno (todas opcionales salvo las marcadas como requeridas para activar):
+//   AUDIT_SOUND_ONEDRIVE_TENANT        (req) GUID de directorio o dominio
+//   AUDIT_SOUND_ONEDRIVE_CLIENT_ID     (req) id de la app registrada en Entra ID
+//   AUDIT_SOUND_ONEDRIVE_REFRESH_TOKEN (req) refresh token delegado inicial
+//   AUDIT_SOUND_ONEDRIVE_DRIVE_ID      (req) driveId de la unidad (confina el acceso a ESA unidad)
+//   AUDIT_SOUND_ONEDRIVE_FOLDER_ID     (req) itemId de la carpeta raíz a navegar
+//   AUDIT_SOUND_ONEDRIVE_CLIENT_SECRET (opc) solo si la app es de cliente confidencial
+//   AUDIT_SOUND_ONEDRIVE_TOKEN_STORE   (opc) ruta donde persistir el refresh token rotado
+'use strict';
+
+const fs = require('fs');
+
+// Clasifica un DriveItem por tipo de contenido, por mimeType cuando está y si no por la
+// extensión del nombre. 'other' = ni audio ni video ni imagen ni pdf (no reproducible).
+const EXT_AUDIO = new Set(['mp3', 'flac', 'm4a', 'wav', 'opus', 'ogg', 'oga', 'aac', 'aif', 'aiff', 'wma']);
+const EXT_VIDEO = new Set(['mp4', 'mov', 'mkv', 'webm', 'avi', 'm4v', 'mpg', 'mpeg', 'wmv', 'flv', '3gp']);
+const EXT_IMAGE = new Set(['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg']);
+
+function classifyKind(name, mimeType) {
+  const mt = String(mimeType || '').toLowerCase();
+  if (mt.startsWith('audio/')) return 'audio';
+  if (mt.startsWith('video/')) return 'video';
+  if (mt.startsWith('image/')) return 'image';
+  if (mt === 'application/pdf') return 'pdf';
+  const m = /\.([a-z0-9]+)$/i.exec(String(name || ''));
+  const ext = m ? m[1].toLowerCase() : '';
+  if (EXT_AUDIO.has(ext)) return 'audio';
+  if (EXT_VIDEO.has(ext)) return 'video';
+  if (EXT_IMAGE.has(ext)) return 'image';
+  if (ext === 'pdf') return 'pdf';
+  return 'other';
+}
+
+// Normaliza el arreglo `value` de una respuesta `children` de Graph en {folders, files}.
+// folders: subcarpetas (para navegar). files: solo audio/video/imagen (reproducibles o
+// útiles como logo); descarta PDF y otros. Ordena por nombre, con número al frente natural.
+function normalizeChildren(items) {
+  const folders = [];
+  const files = [];
+  for (const it of items || []) {
+    if (!it || !it.id || !it.name) continue;
+    if (it.folder) {
+      folders.push({ id: it.id, name: it.name, count: (it.folder && it.folder.childCount) || 0 });
+    } else if (it.file || it.size != null) {
+      const kind = classifyKind(it.name, it.file && it.file.mimeType);
+      if (kind === 'audio' || kind === 'video' || kind === 'image') {
+        files.push({ id: it.id, name: it.name, size: Number(it.size || 0), kind });
+      }
+    }
+  }
+  const byName = (a, b) => a.name.localeCompare(b.name, 'es', { numeric: true, sensitivity: 'base' });
+  folders.sort(byName);
+  files.sort(byName);
+  return { folders, files };
+}
 
 const GRAPH = 'https://graph.microsoft.com/v1.0';
 
-// Extensiones que la consola sabe reproducir/mezclar (audio y video).
-const MEDIA_RE = /\.(mp3|wav|wave|flac|ogg|oga|opus|m4a|aac|mp4|m4v|mov|webm|mkv|avi|3gp|ogv)$/i;
-
-function createOneDrive(deps) {
-  const headers = (deps && deps.headers) || ((t) => ({ 'Content-Type': t || 'text/plain; charset=utf-8' }));
-  const sendJson = (res, code, obj) => { res.writeHead(code, headers('application/json')); res.end(JSON.stringify(obj)); };
-
-  const OD = {
-    tenant: process.env.AUDIT_SOUND_ONEDRIVE_TENANT || '',
-    clientId: process.env.AUDIT_SOUND_ONEDRIVE_CLIENT_ID || '',
-    clientSecret: process.env.AUDIT_SOUND_ONEDRIVE_CLIENT_SECRET || '',
-    refreshToken: process.env.AUDIT_SOUND_ONEDRIVE_REFRESH_TOKEN || '',
-    driveId: process.env.AUDIT_SOUND_ONEDRIVE_DRIVE_ID || '',
-    folderId: process.env.AUDIT_SOUND_ONEDRIVE_FOLDER_ID || '',
-    scope: process.env.AUDIT_SOUND_ONEDRIVE_SCOPE || 'offline_access Files.Read.All Sites.Read.All',
-    // Tope por pista: los videos pesan; 300 MB cubre un MP4 largo sin abrir la puerta a abusos.
-    maxBytes: parseInt(process.env.AUDIT_SOUND_ONEDRIVE_MAX_BYTES || String(300 * 1024 * 1024), 10),
-  };
-  const enabled = !!OD.refreshToken;
-
-  // --- Token: canjea el refresh token por un access token y lo cachea hasta ~1 min antes de expirar.
-  //     Microsoft ROTA el refresh token en cada canje; lo guardamos en memoria (y, si se define
-  //     AUDIT_SOUND_ONEDRIVE_TOKEN_STORE, en disco) para no quemar el original.
-  let _access = '';          // access token vigente
-  let _accessExp = 0;        // epoch ms de expiración
-  let _refresh = OD.refreshToken;
-  let _refreshing = null;    // promesa en curso (evita canjes simultáneos)
-
-  const tokenStore = process.env.AUDIT_SOUND_ONEDRIVE_TOKEN_STORE || '';
-  if (tokenStore) {
-    try { const t = require('fs').readFileSync(tokenStore, 'utf8').trim(); if (t) _refresh = t; } catch (e) { /* primer arranque */ }
-  }
-  function persistRefresh(tok) {
-    _refresh = tok;
-    if (!tokenStore) return;
-    try { require('fs').writeFileSync(tokenStore, tok, { mode: 0o600 }); } catch (e) { /* no crítico */ }
+class OneDriveClient {
+  constructor(cfg) {
+    this.tenant = cfg.tenant;
+    this.clientId = cfg.clientId;
+    this.refreshToken = cfg.refreshToken;
+    this.driveId = cfg.driveId;
+    this.folderId = cfg.folderId;
+    this.clientSecret = cfg.clientSecret || '';
+    this.tokenStore = cfg.tokenStore || '';
+    this.accessToken = '';
+    this.expiry = 0;
+    // Si hay un refresh token persistido de un refresco anterior, se prefiere.
+    if (this.tokenStore) {
+      try {
+        const saved = fs.readFileSync(this.tokenStore, 'utf8').trim();
+        if (saved) this.refreshToken = saved;
+      } catch (e) { /* aún no existe: se usa el inicial */ }
+    }
   }
 
-  async function refreshAccess() {
-    const url = `https://login.microsoftonline.com/${encodeURIComponent(OD.tenant)}/oauth2/v2.0/token`;
-    const form = new URLSearchParams();
-    form.set('client_id', OD.clientId);
-    form.set('grant_type', 'refresh_token');
-    form.set('refresh_token', _refresh);
-    form.set('scope', OD.scope);
-    if (OD.clientSecret) form.set('client_secret', OD.clientSecret);
+  // Refresca el access token si falta o le quedan ≤60 s. Adopta y persiste el refresh
+  // token si Graph lo rota. Lanza Error con mensaje claro si falla.
+  async ensureToken() {
+    if (this.accessToken && Date.now() < this.expiry - 60000) return;
+    const body = new URLSearchParams({
+      client_id: this.clientId,
+      grant_type: 'refresh_token',
+      refresh_token: this.refreshToken,
+      scope: 'Files.Read offline_access',
+    });
+    if (this.clientSecret) body.set('client_secret', this.clientSecret);
+    const url = `https://login.microsoftonline.com/${encodeURIComponent(this.tenant)}/oauth2/v2.0/token`;
     const r = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: form.toString(),
+      body,
     });
-    const j = await r.json().catch(() => ({}));
+    let j = {};
+    try { j = await r.json(); } catch (e) { /* se maneja abajo */ }
     if (!r.ok || !j.access_token) {
-      const msg = (j && (j.error_description || j.error)) || ('HTTP ' + r.status);
-      throw new Error('no se pudo renovar el token de OneDrive: ' + String(msg).split('\n')[0]);
+      throw new Error('token OneDrive: ' + (j.error_description || j.error || ('HTTP ' + r.status)));
     }
-    _access = j.access_token;
-    _accessExp = Date.now() + (Number(j.expires_in || 3600) * 1000);
-    if (j.refresh_token && j.refresh_token !== _refresh) persistRefresh(j.refresh_token);
-    return _access;
-  }
-
-  async function getAccess() {
-    if (_access && Date.now() < _accessExp - 60000) return _access;
-    if (!_refreshing) {
-      _refreshing = refreshAccess().finally(() => { _refreshing = null; });
-    }
-    return _refreshing;
-  }
-
-  async function graphGet(pathAndQuery) {
-    const tok = await getAccess();
-    const r = await fetch(GRAPH + pathAndQuery, { headers: { Authorization: 'Bearer ' + tok } });
-    if (r.status === 401) {           // token caducó entre medias: fuerza un canje y reintenta una vez
-      _access = ''; _accessExp = 0;
-      const tok2 = await getAccess();
-      return fetch(GRAPH + pathAndQuery, { headers: { Authorization: 'Bearer ' + tok2 } });
-    }
-    return r;
-  }
-
-  function driveItemsBase() {
-    // Si hay driveId trabajamos sobre ESA unidad; si no, sobre el OneDrive del usuario autorizado.
-    return OD.driveId ? `/drives/${encodeURIComponent(OD.driveId)}` : '/me/drive';
-  }
-
-  // --- Lista hijos de una carpeta: devuelve { folders:[{id,name}], tracks:[{id,name,size,ext}] }.
-  //     Sin ?id= usa la carpeta raíz configurada (AUDIT SOUND MUSICA). Pagina con @odata.nextLink.
-  async function handleChildren(u, res) {
-    if (!enabled) return sendJson(res, 503, { error: 'OneDrive no está configurado en la consola (falta el refresh token).' });
-    const id = (u.searchParams.get('id') || OD.folderId || '').trim();
-    if (!id) return sendJson(res, 400, { error: 'falta el id de carpeta (ni ?id= ni AUDIT_SOUND_ONEDRIVE_FOLDER_ID).' });
-    if (!/^[A-Za-z0-9!._\-]+$/.test(id)) return sendJson(res, 400, { error: 'id de carpeta inválido' });
-
-    const folders = [];
-    const tracks = [];
-    let next = `${driveItemsBase()}/items/${encodeURIComponent(id)}/children` +
-      `?$top=200&$select=id,name,size,folder,file,audio,video&$orderby=name`;
-    let guard = 0;
-    try {
-      while (next && guard++ < 50) {
-        const r = await graphGet(next);
-        if (!r.ok) {
-          const j = await r.json().catch(() => ({}));
-          const msg = (j && j.error && j.error.message) || ('HTTP ' + r.status);
-          return sendJson(res, 502, { error: 'OneDrive respondió: ' + String(msg).split('\n')[0] });
-        }
-        const j = await r.json();
-        for (const it of (j.value || [])) {
-          if (it.folder) { folders.push({ id: it.id, name: it.name, count: (it.folder.childCount || 0) }); continue; }
-          if (!MEDIA_RE.test(it.name || '')) continue;      // solo audio/video reproducibles
-          const m = /\.([A-Za-z0-9]+)$/.exec(it.name || '');
-          tracks.push({ id: it.id, name: it.name, size: it.size || 0, ext: m ? m[1].toLowerCase() : '' });
-        }
-        // El nextLink de Graph es absoluto; recórtalo a lo que va tras /v1.0.
-        const nl = j['@odata.nextLink'] || '';
-        next = nl ? nl.replace(/^https?:\/\/[^/]+\/v1\.0/, '') : '';
+    this.accessToken = j.access_token;
+    this.expiry = Date.now() + (Number(j.expires_in) || 3600) * 1000;
+    if (j.refresh_token && j.refresh_token !== this.refreshToken) {
+      this.refreshToken = j.refresh_token;
+      if (this.tokenStore) {
+        try { fs.writeFileSync(this.tokenStore, this.refreshToken, { mode: 0o600 }); } catch (e) { /* no crítico */ }
       }
-    } catch (e) {
-      return sendJson(res, 502, { error: String((e && e.message) || e) });
-    }
-    sendJson(res, 200, { id, folders, tracks });
-  }
-
-  // --- Entrega una pista por su id, con soporte de Range (streaming, sin bufferizar todo).
-  //     Graph /content responde 302 a una URL de descarga preautenticada que SÍ admite Range;
-  //     reenviamos la cabecera Range y devolvemos 206 con Content-Range cuando corresponde.
-  async function handleAudio(req, u, res) {
-    if (!enabled) return sendJson(res, 503, { error: 'OneDrive no está configurado en la consola.' });
-    const id = (u.searchParams.get('id') || '').trim();
-    if (!/^[A-Za-z0-9!._\-]+$/.test(id)) return sendJson(res, 400, { error: 'id de pista inválido' });
-
-    let tok;
-    try { tok = await getAccess(); } catch (e) { return sendJson(res, 502, { error: String((e && e.message) || e) }); }
-
-    const fwdHeaders = { Authorization: 'Bearer ' + tok };
-    if (req.headers.range) fwdHeaders.Range = req.headers.range;
-
-    let r;
-    try {
-      r = await fetch(GRAPH + `${driveItemsBase()}/items/${encodeURIComponent(id)}/content`, {
-        headers: fwdHeaders, redirect: 'follow',
-      });
-    } catch (e) { return sendJson(res, 502, { error: 'no se pudo descargar la pista: ' + ((e && e.message) || e) }); }
-
-    if (r.status === 401) {               // token caducó: reintenta una vez
-      _access = 0; _accessExp = 0;
-      try {
-        const tok2 = await getAccess();
-        const h2 = { Authorization: 'Bearer ' + tok2 };
-        if (req.headers.range) h2.Range = req.headers.range;
-        r = await fetch(GRAPH + `${driveItemsBase()}/items/${encodeURIComponent(id)}/content`, { headers: h2, redirect: 'follow' });
-      } catch (e) { return sendJson(res, 502, { error: String((e && e.message) || e) }); }
-    }
-    if (!r.ok && r.status !== 206) {
-      return sendJson(res, 502, { error: 'OneDrive respondió HTTP ' + r.status + ' al descargar la pista' });
-    }
-
-    const len = Number(r.headers.get('content-length') || 0);
-    if (len && len > OD.maxBytes) return sendJson(res, 413, { error: 'la pista supera el tope de tamaño del servidor' });
-
-    const ct = r.headers.get('content-type') || 'application/octet-stream';
-    const out = { ...headers(ct), 'Accept-Ranges': 'bytes' };
-    const cr = r.headers.get('content-range'); if (cr) out['Content-Range'] = cr;
-    if (r.headers.get('content-length')) out['Content-Length'] = r.headers.get('content-length');
-    res.writeHead(r.status, out);
-    if (req.method === 'HEAD' || !r.body) { return res.end(); }
-    try {
-      Readable.fromWeb(r.body).pipe(res);
-    } catch (e) {
-      // Reserva: si fromWeb no está disponible, bufferiza (pistas pequeñas).
-      r.arrayBuffer().then((ab) => res.end(Buffer.from(ab))).catch(() => res.end());
     }
   }
 
-  return { enabled, folderId: OD.folderId, handleChildren, handleAudio };
+  async graphGet(url) {
+    await this.ensureToken();
+    const r = await fetch(url, { headers: { Authorization: 'Bearer ' + this.accessToken } });
+    if (!r.ok) {
+      let detail = 'HTTP ' + r.status;
+      try { const j = await r.json(); detail = (j.error && (j.error.message || j.error.code)) || detail; } catch (e) { /* */ }
+      const err = new Error('Graph ' + detail);
+      err.status = r.status;
+      throw err;
+    }
+    return r.json();
+  }
+
+  // Lista los hijos de un item (carpeta). Sigue @odata.nextLink hasta agotar.
+  async listChildren(itemId) {
+    const id = itemId || this.folderId;
+    let url = `${GRAPH}/drives/${encodeURIComponent(this.driveId)}/items/${encodeURIComponent(id)}` +
+      '/children?$select=id,name,size,folder,file&$top=200';
+    const all = [];
+    let guard = 0;
+    while (url && guard++ < 50) {
+      const j = await this.graphGet(url);
+      if (Array.isArray(j.value)) all.push(...j.value);
+      url = j['@odata.nextLink'] || '';
+    }
+    return normalizeChildren(all);
+  }
+
+  // URL de descarga pre-autenticada de Graph (corta vida, admite Range). Para streaming.
+  async getDownloadUrl(itemId) {
+    const j = await this.graphGet(
+      `${GRAPH}/drives/${encodeURIComponent(this.driveId)}/items/${encodeURIComponent(itemId)}` +
+      '?$select=id,name,size,@microsoft.graph.downloadUrl');
+    const dl = j['@microsoft.graph.downloadUrl'];
+    if (!dl) throw new Error('el item no tiene URL de descarga (¿es una carpeta?)');
+    return { url: dl, name: j.name || '', size: Number(j.size || 0) };
+  }
+
+  // Valida token + acceso de lectura a la carpeta raíz (una llamada acotada).
+  async ping() {
+    await this.ensureToken();
+    const url = `${GRAPH}/drives/${encodeURIComponent(this.driveId)}/items/${encodeURIComponent(this.folderId)}` +
+      '/children?$select=id&$top=1';
+    await this.graphGet(url);
+    return true;
+  }
 }
 
-module.exports = { createOneDrive, MEDIA_RE };
+// Construye el cliente desde el entorno, o devuelve null si no está configurado (la
+// consola entonces no ofrece OneDrive, sin romper nada).
+function fromEnv(env) {
+  env = env || process.env;
+  const cfg = {
+    tenant: env.AUDIT_SOUND_ONEDRIVE_TENANT || '',
+    clientId: env.AUDIT_SOUND_ONEDRIVE_CLIENT_ID || '',
+    refreshToken: env.AUDIT_SOUND_ONEDRIVE_REFRESH_TOKEN || '',
+    driveId: env.AUDIT_SOUND_ONEDRIVE_DRIVE_ID || '',
+    folderId: env.AUDIT_SOUND_ONEDRIVE_FOLDER_ID || '',
+    clientSecret: env.AUDIT_SOUND_ONEDRIVE_CLIENT_SECRET || '',
+    tokenStore: env.AUDIT_SOUND_ONEDRIVE_TOKEN_STORE || '',
+  };
+  if (!cfg.tenant || !cfg.clientId || !cfg.refreshToken || !cfg.driveId || !cfg.folderId) return null;
+  return new OneDriveClient(cfg);
+}
+
+// Un id de DriveItem de Graph es alfanumérico con algunos símbolos (! . _ ~ -); nunca
+// barras ni espacios. Rechazamos todo lo demás para evitar inyección en la URL de Graph.
+function isValidItemId(id) {
+  return typeof id === 'string' && /^[A-Za-z0-9!._~-]{1,512}$/.test(id);
+}
+
+module.exports = { classifyKind, normalizeChildren, OneDriveClient, fromEnv, isValidItemId };

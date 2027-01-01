@@ -12,5 +12,6 @@ for f in (ROOT/'assets').glob('*.jpg'):
 html=html.replace('<link rel="stylesheet" href="src/styles.css">','<style>'+css+'</style>')
 html=html.replace('<script defer src="src/app.js"></script>',
  '<script>window.AUDIT_SOUND_ASSETS='+json.dumps(assets,separators=(',',':'))+';</script>\n<script>'+js.replace('</script','<\\/script')+'</script>')
+(ROOT/'dist').mkdir(exist_ok=True)
 (ROOT/'dist'/'AUDIT_SOUND_V06_ABRIR_EN_CHROME.html').write_text(html)
 print('Standalone HTML size:',round(len(html)/1024/1024,2),'MiB; code:',len(js),'CSS:',len(css))
