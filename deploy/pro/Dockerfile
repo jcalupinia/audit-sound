@@ -33,6 +33,7 @@ COPY karaoke/ /app/web/karaoke/
 COPY catalogo/ /app/web/catalogo/
 RUN rm -rf /app/web/karaoke/tests
 COPY deploy/pro/server.js /app/server.js
+COPY deploy/pro/onedrive.js /app/onedrive.js
 ENV WEB_ROOT=/app/web PORT=80
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
