@@ -49,3 +49,6 @@ __pycache__/
 # no audio de pruebas. Las reglas *.wav / *.mp3 de arriba lo excluirían.
 !catalogo/canciones/**/*.wav
 !catalogo/canciones/**/*.mp3
+
+# Artefacto de build de la consola v06 (se genera con scripts/build.py)
+web/pro/v06/dist/
